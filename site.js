@@ -812,9 +812,8 @@ if(document.getElementById("commRow")){
 /* ---- home: columns of paintings drifting up and down behind the title ----
    Each column scrolls on its own loop, alternating direction, and the whole wall
    eases with the page as you scroll (parallax). */
-/* hidden only on phones (narrow AND touch): narrow laptop windows still get the paintings */
-const IS_PHONE=matchMedia("(max-width:720px) and (pointer:coarse)").matches;
-if(document.getElementById("heroWall")&&!IS_PHONE){
+/* shown everywhere; on phones the paintings sit above the wordmark instead of behind the text */
+if(document.getElementById("heroWall")){
   /* the opening is the full collection, 2027 and 2026, each painting once */
   const k27=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
   const wall=document.getElementById("heroWall"),srcs=k27.flatMap((k,i)=>["art27/"+k+"-sm.jpg","art/"+ART[i].k+"-sm.jpg"]);
@@ -890,8 +889,8 @@ if(document.getElementById("gal")){
     ["nov","","Olamide Olowe","Olamide Olowe becomes the youngest Black woman to raise $10 million for her skincare brand, Topicals."],
     ["dec","December 3, 2015","The Wiz Live!","NBC's The Wiz Live! brings a landmark of Black theater to a new generation with an all-Black cast."]
   ];
-  /* January hangs in the calendar section below, so the gallery starts in February */
-  const items=ART27.filter(([k])=>k!=="jan").map(([k,when,title,note])=>({src:"art27/"+k+".jpg",when:when?when+" \u00b7 2027 Archive":"2027 Archive",title,note}))
+  /* January, July and December hang in the calendar section below, so they are left out here */
+  const items=ART27.filter(([k])=>!["jan","jul","dec"].includes(k)).map(([k,when,title,note])=>({src:"art27/"+k+".jpg",when:when?when+" \u00b7 2027 Archive":"2027 Archive",title,note}))
     ;
   items.forEach((it,i)=>{
     const f=document.createElement("figure");f.className="gal-item";

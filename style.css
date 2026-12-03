@@ -437,8 +437,13 @@ body{margin:0}
 .ld-cap.on{opacity:1}
 /* hold the title animation until the clock has faded */
 .loading .rise > span{animation-play-state:paused}
-/* phones (narrow + touch): no paintings behind the title, just the wordmark */
-@media (max-width:720px) and (pointer:coarse){.ha-wall{display:none}.ha-mark{padding-top:48px}}
+/* phones: the gallery fills the top of the screen and fades out above the wordmark */
+@media (max-width:720px){
+  .ha-wall{inset:0 0 auto;height:360px;gap:8px;padding:0 8px}
+  .ha-strip{gap:8px}
+  .ha-wall::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.15) 55%,#000 100%)}
+  .ha-mark{padding-top:300px}
+}
 
 /* =========================================================
    Homepage as one story (Dec 2026): chapters that each end on pre-order
@@ -639,3 +644,11 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .pre-band-t{margin:0;font:500 clamp(32px,4.4vw,64px)/.95 var(--grot);text-transform:uppercase;letter-spacing:-.03em}
 .pre-band .btn.primary{background:var(--black);color:var(--white);border-color:var(--black)}
 .pre-band .btn.primary:hover{background:#333;border-color:#333}
+
+/* the 2027 Archive: three months hanging side by side */
+.inside-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.inside-head .ch-h{margin-bottom:12px}.inside-head .v2-line{margin:0}
+.hangs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:start}
+.hang{display:grid;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hang img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+@media (max-width:760px){.hangs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78vw;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.hang{scroll-snap-align:start}}
