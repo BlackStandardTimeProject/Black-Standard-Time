@@ -679,3 +679,8 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 @media (max-width:900px){.bd{grid-template-columns:minmax(0,1fr)}.bd-right{justify-self:center;max-width:320px;order:-1}}
 @media (max-width:520px){.bd-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){#bdCard{transform:none;transition:none}}
+
+.ship-note{margin:12px 0 0;font-size:14px;color:var(--grey);flex-basis:100%}
+.pre-band .ship-note,.ch-close .ship-note{color:#55555A}
+.pre-band-in .ship-note{order:3;text-align:right}
+.inside-head .ship-note{text-align:right}
