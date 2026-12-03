@@ -612,7 +612,7 @@ document.getElementById("wlForm").addEventListener("submit",async ev=>{
    ====================================================== */
 const DOY=(m,d)=>{const t=[0,31,59,90,120,151,181,212,243,273,304,334];return t[m-1]+Math.min(d,m===2?28:31)};
 function momentsFor(m,d){
-  const exact=ARCHIVE.filter(e=>e[0]===m&&e[1]===d);
+  const exact=ARCHIVE.filter(e=>e[0]===m&&e[1]===d).filter((e,i,a)=>a.findIndex(x=>x[2]===e[2])===i);
   if(exact.length)return {exact:true,m,d,list:exact};
   const me=DOY(m,d);let best=null,bd=999;
   ARCHIVE.forEach(e=>{let k=Math.abs(DOY(e[0],e[1])-me);k=Math.min(k,365-k);if(k<bd){bd=k;best=e}});
@@ -658,68 +658,86 @@ const MON3=m=>MONTHS[m-1].slice(0,3).toUpperCase();
 
 /* ---- birthday lookup + story card ---- */
 if(document.getElementById("bdForm")){
+/* ---- your birthday: pick a day, pick a moment, get a story card ----
+   The card carries a faint @onblackstandardtime + blackstandardtime.com watermark
+   in the margins, never over the painting. */
 (function(){
   const mSel=document.getElementById("bdMonth"),dSel=document.getElementById("bdDay");
   mSel.innerHTML='<option value="">Month</option>'+MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join("");
   const days=()=>{const m=+mSel.value||1,n=[31,29,31,30,31,30,31,31,30,31,30,31][m-1],v=dSel.value;
     dSel.innerHTML='<option value="">Day</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");if(v&&+v<=n)dSel.value=v};
   days();mSel.addEventListener("change",days);
-  const out=document.getElementById("bdOut"),cv=document.getElementById("bdCard"),note=document.getElementById("bdNote");
-  let current=null,blob=null;
-
-  function wrap(ctx,text,maxW){const w=text.split(" ");const lines=[];let l="";
-    w.forEach(word=>{const t=l?l+" "+word:word;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=word}else l=t});if(l)lines.push(l);return lines}
-  function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
-
-  async function draw(r,bm,bd){
+  const cv=document.getElementById("bdCard"),res=document.getElementById("bdRes"),picks=document.getElementById("bdPicks");
+  const shareBtn=document.getElementById("bdShare");
+  const K27=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  let state={m:0,d:0,e:null,exact:true},blob=null,drawing=0;
+  const imgCache={};
+  const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+  const wrap=(ctx,text,maxW)=>{const w=text.split(" ");const lines=[];let l="";
+    w.forEach(word=>{const t=l?l+" "+word:word;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=word}else l=t});if(l)lines.push(l);return lines};
+  const F='"Helvetica Neue", Helvetica, Archivo, Arial, sans-serif';
+  async function draw(){
+    const my=++drawing;
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    const ctx=cv.getContext("2d"),W=1080,Hh=1920,P=84,F='"Helvetica Neue", Helvetica, Archivo, Arial, sans-serif';
-    ctx.fillStyle="#000";ctx.fillRect(0,0,W,Hh);ctx.fillStyle="#fff";ctx.textBaseline="alphabetic";
-    ctx.font=`500 54px ${F}`;ctx.fillText("BLACK STANDARD",P,150);ctx.fillText("TIME",P+150,206);
-    ctx.font=`500 26px ${F}`;ctx.fillStyle="#9A9A9E";
-    const kick="MY DAY IN BLACK HISTORY";ctx.letterSpacing="4px";ctx.fillText(kick,P,290);ctx.letterSpacing="0px";
-    const a=ART[r.m-1],img=await loadImg("art/"+a.k+".jpg");
-    const S=820,iy=330,ix=P;
-    if(img){ctx.drawImage(img,ix,iy,S,S)}else{ctx.fillStyle="#0B0B0C";ctx.fillRect(ix,iy,S,S)}
-    ctx.strokeStyle="#2A2A2D";ctx.lineWidth=2;ctx.strokeRect(ix,iy,S,S);
-    let y=iy+S+40;
-    ctx.fillStyle="#fff";ctx.font=`500 40px ${F}`;ctx.fillText(MONTHS[bm-1].toUpperCase(),P,y+40);
-    ctx.font=`500 230px ${F}`;ctx.letterSpacing="-10px";ctx.fillText(String(bd),P-8,y+250);ctx.letterSpacing="0px";
-    const e=r.list[0];
-    if(r.exact){ctx.textAlign="right";ctx.font=`500 40px ${F}`;ctx.fillText(String(e[2]),W-P,y+250);ctx.textAlign="left"}
-    y+=290;ctx.strokeStyle="#fff";ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(W-P,y);ctx.stroke();
-    ctx.font=`400 42px ${F}`;ctx.fillStyle="#fff";
-    const pre=r.exact?"":`Closest moment, ${MONTHS[r.m-1]} ${r.d}, ${e[2]}: `;
-    let lines=wrap(ctx,pre+e[3],W-P*2);if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].replace(/\s+\S*$/,"")+"…"}
-    lines.forEach((l,i)=>ctx.fillText(l,P,y+70+i*56));
-    ctx.font=`500 24px ${F}`;ctx.fillStyle="#9A9A9E";ctx.letterSpacing="4px";
-    ctx.fillText("BLACKSTANDARDTIME.COM",P,Hh-90);ctx.textAlign="right";ctx.fillText("ART: FRITZ VON ERIC",W-P,Hh-90);ctx.textAlign="left";ctx.letterSpacing="0px";
-    return new Promise(res=>cv.toBlob(b=>res(b),"image/png"));
+    const {m,d,e,exact}=state,is27=e&&M27.includes(e);
+    const art=await loadImg(is27?"art27/"+K27[m-1]+".jpg":"art/"+ART[m-1].k+".jpg");
+    if(my!==drawing)return;
+    const ctx=cv.getContext("2d"),W=1080,H=1920,P=84;
+    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+    /* wordmark */
+    ctx.fillStyle="#fff";ctx.textBaseline="alphabetic";ctx.font=`500 46px ${F}`;
+    ctx.fillText("BLACK",P,150);ctx.fillText("STANDARD",P,198);ctx.fillText("TIME",P+90,246);
+    ctx.textAlign="right";ctx.font=`500 24px ${F}`;ctx.fillStyle="#9A9A9E";ctx.letterSpacing="4px";
+    ctx.fillText("MY DAY IN BLACK HISTORY",W-P,150);ctx.letterSpacing="0px";ctx.textAlign="left";
+    /* the painting */
+    const S=W-P*2,iy=300;
+    if(art)ctx.drawImage(art,P,iy,S,S);else{ctx.fillStyle="#111";ctx.fillRect(P,iy,S,S)}
+    /* date */
+    let y=iy+S+70;
+    ctx.fillStyle="#fff";ctx.font=`500 44px ${F}`;ctx.fillText(MONTHS[m-1].toUpperCase(),P,y);
+    ctx.font=`500 220px ${F}`;ctx.letterSpacing="-10px";ctx.fillText(String(d),P-8,y+205);ctx.letterSpacing="0px";
+    if(e){ctx.textAlign="right";ctx.font=`500 44px ${F}`;ctx.fillText(String(e[2]),W-P,y+205);ctx.textAlign="left"}
+    y+=245;ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(W-P,y);ctx.stroke();
+    ctx.font=`400 40px ${F}`;ctx.fillStyle="#fff";
+    const pre=e&&!exact?`Closest moment, ${MONTHS[e[0]-1]} ${e[1]}: `:"";
+    let lines=wrap(ctx,e?pre+e[3]:"Pick your birthday to find your moment.",W-P*2);
+    if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].replace(/\s+\S*$/,"")+"…"}
+    lines.forEach((l,i)=>ctx.fillText(l,P,y+64+i*54));
+    /* faint watermark, in the margin under everything: handle left, website right */
+    ctx.globalAlpha=.42;ctx.fillStyle="#fff";ctx.font=`500 26px ${F}`;ctx.letterSpacing="3px";
+    ctx.fillText("@ONBLACKSTANDARDTIME",P,H-86);
+    ctx.textAlign="right";ctx.fillText("BLACKSTANDARDTIME.COM",W-P,H-86);ctx.textAlign="left";
+    ctx.globalAlpha=.28;ctx.font=`500 20px ${F}`;ctx.fillText("ART: FRITZ VON ERIC",P,H-48);
+    ctx.globalAlpha=1;ctx.letterSpacing="0px";
+    blob=await new Promise(r=>cv.toBlob(b=>r(b),"image/png"));
+    try{shareBtn.hidden=!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],"bst.png",{type:"image/png"})]}))}catch(_){shareBtn.hidden=true}
   }
-
-  document.getElementById("bdForm").addEventListener("submit",async ev=>{
-    ev.preventDefault();
-    const m=+mSel.value,d=+dSel.value;
-    if(!m||!d){(m?dSel:mSel).focus();return}
-    const r=momentsFor(m,d);current={m,d};
-    document.getElementById("bdKicker").textContent=r.exact?"On your birthday":"Nothing on "+MONTHS[m-1]+" "+d+" yet · Closest moment";
-    document.getElementById("bdDate").textContent=MONTHS[r.m-1]+" "+r.d;
-    const ul=document.getElementById("bdList");ul.innerHTML="";
-    r.list.forEach(e=>{const li=document.createElement("li");li.innerHTML='<span class="y"></span><span></span>';li.firstChild.textContent=e[2];li.lastChild.textContent=e[3];ul.appendChild(li)});
-    note.innerHTML=r.exact?"":'Know a moment from your birthday? <a href="submit.html">Submit it</a> for 2027.';
-    out.hidden=false;
-    blob=await draw(r,m,d);
-    const sh=document.getElementById("bdShare");
-    try{sh.hidden=!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],"bst.png",{type:"image/png"})]}))}catch(_){sh.hidden=true}
-    out.scrollIntoView({behavior:"smooth",block:"nearest"});
-  });
-  const fname=()=>`black-standard-time-${MONTHS[current.m-1].toLowerCase()}-${current.d}.png`;
+  function show(m,d){
+    const r=momentsFor(m,d);
+    state={m,d,e:r.list[0],exact:r.exact};
+    document.getElementById("bdKicker").textContent=r.exact?(r.list.length>1?r.list.length+" moments on "+MONTHS[m-1]+" "+d+". Pick one for your card.":"On "+MONTHS[m-1]+" "+d):"Nothing on "+MONTHS[m-1]+" "+d+" yet. Here's the closest.";
+    picks.innerHTML="";
+    r.list.forEach((e,i)=>{const b=document.createElement("button");b.type="button";b.className="bd-pick";b.setAttribute("role","radio");
+      b.setAttribute("aria-checked",String(i===0));b.innerHTML='<span class="y"></span><span class="t"></span>';
+      b.querySelector(".y").textContent=e[2];b.querySelector(".t").textContent=e[3];
+      b.onclick=()=>{picks.querySelectorAll(".bd-pick").forEach(x=>x.setAttribute("aria-checked",String(x===b)));state.e=e;draw()};
+      picks.appendChild(b)});
+    res.hidden=false;draw();
+  }
+  document.getElementById("bdForm").addEventListener("submit",ev=>{ev.preventDefault();
+    const m=+mSel.value,d=+dSel.value;if(!m||!d){(m?dSel:mSel).focus();return}show(m,d)});
+  document.getElementById("bdRandom").onclick=()=>{const e=ARCHIVE[(Math.random()*ARCHIVE.length)|0];mSel.value=e[0];days();dSel.value=e[1];show(e[0],e[1])};
+  /* start with today so the card is never empty */
+  const now=new Date();state={m:now.getMonth()+1,d:now.getDate(),e:null,exact:true};
+  (()=>{const r=momentsFor(state.m,state.d);state.e=r.list[0];state.exact=r.exact})();
+  draw();
+  const fname=()=>`black-standard-time-${MONTHS[state.m-1].toLowerCase()}-${state.d}.png`;
   document.getElementById("bdSave").addEventListener("click",()=>{
     if(!blob)return;const u=URL.createObjectURL(blob),a=document.createElement("a");
     a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   });
-  document.getElementById("bdShare").addEventListener("click",async()=>{
-    try{await navigator.share({files:[new File([blob],fname(),{type:"image/png"})],title:"My day in Black history",text:"blackstandardtime.com"})}catch(_){}
+  shareBtn.addEventListener("click",async()=>{
+    try{await navigator.share({files:[new File([blob],fname(),{type:"image/png"})],title:"My day in Black history",text:"@onblackstandardtime blackstandardtime.com"})}catch(_){}
   });
 })();
 }

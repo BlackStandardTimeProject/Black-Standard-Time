@@ -652,3 +652,30 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .hang{display:grid;box-shadow:0 24px 60px rgba(0,0,0,.55)}
 .hang img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 @media (max-width:760px){.hangs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78vw;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.hang{scroll-snap-align:start}}
+
+/* your birthday: story card */
+.ch-bday{background:radial-gradient(90% 70% at 85% 40%,#17171a 0%,#000 65%)}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(40px,6vw,96px);align-items:center}
+.bd .ch-h{margin-bottom:32px}
+.bd-form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:12px;max-width:560px}
+.bd-form select{font-size:20px;padding:16px}
+.bd-form .btn{justify-content:center}
+.bd-res{margin-top:32px;max-width:640px}
+.bd-res .label{margin:0 0 12px}
+.bd-picks{display:grid;gap:8px;max-height:320px;overflow:auto}
+.bd-pick{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;text-align:left;background:transparent;color:var(--white);border:1px solid var(--line);padding:14px 16px;font:15px/1.4 var(--grot);cursor:pointer;transition:border-color .2s,background .2s}
+.bd-pick .y{font:500 13px/1.6 var(--grot);letter-spacing:.1em;color:var(--grey)}
+.bd-pick:hover{border-color:var(--grey)}
+.bd-pick[aria-checked="true"]{border-color:var(--white);background:#111113}
+.bd-share{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);max-width:640px}
+.bd-share-h{font:500 clamp(22px,2.2vw,30px)/1.1 var(--grot);text-transform:uppercase;margin:0 0 14px}
+.bd-steps{margin:0 0 22px;padding:0;list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--grey)}
+.bd-steps li{counter-increment:s}
+.bd-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--grey);border-radius:50%;font-size:12px;margin-right:8px;color:var(--white)}
+.bd-steps b{color:var(--white);font-weight:500}
+.bd-right{justify-self:end;width:100%;max-width:420px}
+#bdCard{width:100%;height:auto;aspect-ratio:9/16;display:block;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px #2A2A2D;transform:rotate(2deg);transition:transform .4s}
+#bdCard:hover{transform:rotate(0)}
+@media (max-width:900px){.bd{grid-template-columns:minmax(0,1fr)}.bd-right{justify-self:center;max-width:320px;order:-1}}
+@media (max-width:520px){.bd-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){#bdCard{transform:none;transition:none}}
