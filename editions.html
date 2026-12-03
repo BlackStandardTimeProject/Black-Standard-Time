@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Black Standard Time editions: Version 1 (2026, sold out) and Version 2 (2027).">
 <meta property="og:title" content="Editions · Black Standard Time">
-<meta property="og:description" content="A calendar of art and Black history, told outside the lens of trauma. Submit a moment.">
+<meta property="og:description" content="An archive of Black history through the lens of art, innovation, joy and culture.">
 <meta name="theme-color" content="#000000">
 <title>Editions · Black Standard Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
     <a href="team.html">Team</a>
     <a href="editions.html" aria-current="page">Editions</a>
     <a href="submit.html">Submit</a>
-    <a class="cta" href="waitlist.html">2027 waitlist</a>
+    <a class="cta" href="https://yournuclei.com/products/black-standard-time-2027" target="_blank" rel="noopener">Pre-order 2027</a>
   </nav>
 </header>
 
@@ -38,16 +38,17 @@
       <div class="prose"><p>Each edition is a new year of dates and a new body of work. Submissions from this page help build the next one.</p></div>
     </div>
     <div class="eds">
+      <article class="ed next">
+        <div><p class="label">Version 2 · Pre-orders open</p><div class="yr">2027</div></div>
+        <img class="ed-cover" src="art27/cover-sm.jpg" alt="Cover of the 2027 Black Standard Time calendar">
+        <p>The 2027 Archive: 184 moments and twelve new paintings by Fritz von Eric, with more Black women and their contributions to history and culture.</p>
+        <a class="btn primary" href="https://yournuclei.com/products/black-standard-time-2027" target="_blank" rel="noopener">Pre-order the 2027 Archive</a>
+      </article>
       <article class="ed">
         <div><p class="label"><span class="so">Sold out</span> Version 1</p><div class="yr">2026</div></div>
         <img class="ed-cover" src="calendar/cover-sm.jpg" alt="Cover of the 2026 Black Standard Time calendar">
         <p>The first edition. Twelve months of art and Black history, from Fisk University's founding to Beychella. The print run is sold out. Thank you to everyone who put it on their wall.</p>
         <a class="btn ghost" href="#print">Look inside</a>
-      </article>
-      <article class="ed next">
-        <div><p class="label">Version 2 · In the works</p><div class="yr">2027</div></div>
-        <p>New dates, new art. Join the waitlist to be first in line when it drops.</p>
-        <a class="btn primary" href="waitlist.html">Join the waitlist</a>
       </article>
     </div>
   </section>
@@ -57,16 +58,17 @@
         <p class="label">The 2026 print</p>
         <h2 id="printH" class="stack"><span>Every page</span><span class="in1">of the year</span></h2>
       </div>
-      <div class="prose"><p>The first edition as it was printed: the cover, the introduction and all twelve months. Tap a page to see it up close.</p><p class="dim">2026 is sold out. <a href="waitlist.html">Join the 2027 waitlist</a> to be first in line for the next one.</p></div>
+      <div class="prose"><p>The first edition as it was printed: the cover, the introduction and all twelve months. Tap a page to see it up close.</p><p class="dim">2026 is sold out. <a href="https://yournuclei.com/products/black-standard-time-2027" target="_blank" rel="noopener">Pre-order the 2027 Archive</a>.</p></div>
     </div>
     <div class="print-grid" id="printGrid"></div>
   </section>
 <section class="wrap cal" id="calendar" aria-labelledby="calH">
     <div class="cal-head">
       <div>
-        <p class="label">Inside the 2026 calendar</p>
-        <h2 id="calH" class="stack"><span>Already</span><span class="in1">on the wall</span></h2>
-        <p>Every date in the first edition. Want to add one for 2027? <a href="submit.html">Submit a moment</a>.</p>
+        <div class="yrs" id="yrs" role="group" aria-label="Edition"><button type="button" data-y="2027" aria-pressed="true">2027</button><button type="button" data-y="2026" aria-pressed="false">2026</button></div>
+        <p class="label" id="calKick">Inside the 2027 Archive</p>
+        <h2 id="calH" class="stack"><span>Every date</span><span class="in1">of the year</span></h2>
+        <p><span id="calCount">184 dates</span>. Know one we missed? <a href="submit.html">Submit a moment</a>.</p>
       </div>
       <div class="tabs" role="tablist" id="tabs" aria-label="Month"></div>
     </div>
@@ -74,9 +76,16 @@
   </section>
 </main>
 
+<section class="pre-band" aria-label="Pre-order">
+  <div class="wrap pre-band-in">
+    <p class="pre-band-t">The 2027 Archive</p>
+    <a class="btn primary big" href="https://yournuclei.com/products/black-standard-time-2027" target="_blank" rel="noopener">Pre-order the 2027 Archive</a>
+  </div>
+</section>
+
 <footer class="wrap">
   <span>Product by <a href="https://yournuclei.com" target="_blank" rel="noopener">Nuclei</a> · Research powered by Mentally I'm Here Studios</span>
-  <span>Art + Black history · 365 days</span>
+  <span>Archiving Black history through art, innovation, joy and culture</span>
 </footer>
 
 <script src="site.js"></script>

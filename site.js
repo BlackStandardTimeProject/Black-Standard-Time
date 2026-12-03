@@ -164,6 +164,196 @@ const M=[
 [12, 31, 1862, "Watch Night: Black communities gather in churches to welcome the Emancipation Proclamation at midnight."]
 ];
 
+/* 2027 edition: from the Black History Year sheet, 2027 tab, rows marked On Calendar */
+const M27=[
+[1, 1, 1804, "Haiti officially declared independence from France following a successful, historic revolution, becoming the world's first free Black republic and the first independent nation in the Latin American and Caribbean region."],
+[1, 3, 1969, "Shirley Chisholm is sworn into Congress, becoming the first Black woman to serve in the U.S. Congress."],
+[1, 6, 1973, "Misa Hylton, fashion stylist, creative director and designer is born."],
+[1, 7, 1985, "Lewis Hamilton, a British Formula 1 driver and one of the greatest competitors in the sport's history, is born."],
+[1, 7, 2022, "Law Roach became the first recipient of the CFDA's Stylist Award."],
+[1, 8, 1977, "Pauli Murray becomes the first Black woman ordained as an Episcopal priest in the United States."],
+[1, 10, 2017, "President Obama delivers his farewell address to the nation in his hometown of Chicago, Illinois."],
+[1, 12, 1959, "Berry Gordy Jr. founds Tamla Records with an $800 family loan, laying the foundation for Motown and one of the most influential Black-owned music enterprises in history."],
+[1, 13, 1990, "Douglas Wilder was inaugurated as governor of Virginia, becoming the first Black person elected governor of any U.S. state."],
+[1, 15, 2026, "IShowSpeed became the first content creator to have livestreamed from inside the Great Pyramid of Giza in Egypt."],
+[1, 17, 2003, "That's So Raven premiered on Disney Channel, making Raven Symoné the first Black woman to have her name featured in the title of a Disney Channel comedy series. The sitcom became the network's first series to reach 100 episodes."],
+[1, 21, 1987, "Aretha Franklin becomes the first woman inducted into the Rock & Roll Hall of Fame."],
+[1, 22, 2026, "Sinners becomes the most oscar nominated movie in history."],
+[1, 22, 2026, "Ruth E. Carter earned her fifth Academy Award nomination, becoming the most Oscar-nominated Black woman in history."],
+[1, 25, 1972, "Shirley Chisholm announces her historic presidential campaign, becoming the first Black woman to seek a major party's presidential nomination."],
+[1, 26, 2026, "Kanye West published a public apology, a full-page open letter advertisement titled \"To Those I've Hurt\", to the Black community in the Wall Street Journal."],
+[1, 27, 1961, "Opera icon Leontyne Price made her debut at the Metropolitan Opera House in New York City, breaking racial barriers in the classical music world."],
+[2, 1, 2026, "Kendrick Lamar became the most Grammy-awarded rapper in history, earning his 27th Grammy Award."],
+[2, 2, 1897, "Inventor Alfred L. Cralle receives patent for the ice cream scooper."],
+[2, 3, 1870, "The Fifteenth Amendment was ratified, prohibiting the denial of voting rights based on race."],
+[2, 13, 2022, "Erin Jackson becomes the first Black woman in history to win an individual gold medal at the Winter Olympics, claiming victory in the women's 500-meter speed skating event at the Beijing Games."],
+[2, 14, 1942, "Huey P. Newton, the political activist and co-founder of the Black Panther Party, was born."],
+[2, 15, 2024, "Zendaya and stylist Law Roach redefine red-carpet press fashion at the Dune: Part Two premiere, transforming Thierry Mugler’s archival 1995 robot suit into a global cultural moment that cemented their influence as Black visionaries in high fashion."],
+[2, 17, 1998, "Destiny's Child released their self-titled debut studio album under Columbia Records with the original lineup. It launched the career of one of the best-selling vocal groups of all time."],
+[2, 19, 1992, "At the age 24, John Singleton became the first Black filmmaker nominated for the Academy Award for Best Director (for Boyz n the Hood)."],
+[2, 21, 1961, "Otis Boykin received a patent for an improved electrical resistor that later became an important component in computers, televisions, radios, and guided missile systems."],
+[2, 23, 2026, "PinkPantheress was named the 2026 BRIT Awards Producer of the Year, making history as the first woman and the youngest artist to win the prestigious award since the category began in 1977."],
+[2, 25, 1870, "Hiram Rhodes Revels took his seat, becoming the first African American to serve in the United States Senate."],
+[2, 26, 2026, "Corhonda “Hooda Brown” Dawson makes history, setting a Guinness World Record as the fastest person to scuba dive on all seven continents in just 11 days, 19 hours, and 23 minutes, breaking barriers for Black women in global exploration."],
+[2, 27, 2026, "A$AP Rocky received the Vanguard Award for Fashion at the NAACP Image Awards."],
+[2, 28, 2026, "DonYé Taylor, hosted the first Nuclei pop-up for the Black Standard Time calendar."],
+[2, 28, 2026, "\"Sinners\" won 13 NAACP Image Awards including Outstanding Motion Picture."],
+[2, 28, 2026, "Salt-N-Pepa were inducted into the NAACP Image Awards Hall of Fame."],
+[2, 28, 2026, "At the 57th NAACP Image Awards, Viola Davis received the Chairman’s Award for her cultural influence and commitment to social change, while Colman Domingo received the President’s Award for his contributions to public service, advocacy, and Black representation in entertainment."],
+[3, 1, 1966, "Donyale Luna became the first Black model to appear on the cover of Vogue (British edition)."],
+[3, 2, 2026, "Anifa Mvuemba announced she was stepping down as CEO of Hanifa and pausing production, citing a desire to prioritize peace and personal well-being.This date is etched into Black history not as a moment of defeat, but as a revolutionary reclamation of peace over the relentless demands of the global fashion industry."],
+[3, 5, 2026, "The National Association of Black Bookstores launches the National Black-Owned Bookstore Directory, a first-of-its-kind listing of 306 Black-owned bookstores across the U.S., including brick-and-mortar shops, mobile stores, and online sellers."],
+[3, 7, 1965, "State troopers violently attacked 600 peaceful civil rights marchers crossing the Edmund Pettus Bridge in Selma, Alabama, to demand voting rights on what is known as \"Bloody Sunday\""],
+[3, 8, 2026, "Nathan Martin becomes the first U.S.-born Black runner to win the Los Angeles Marathon in its 41-year history."],
+[3, 9, 2021, "Nadine Ijewere becomes first Black woman to shoot a cover for American Vogue."],
+[3, 11, 1959, "Lorraine Hansberry’s “A Raisin In the Sun” opens at Barrymore Theater, New York, the first play by a Black woman to premiere on Broadway."],
+[3, 12, 1917, "The first all-Black Girl Scout troop was officially chartered."],
+[3, 13, 1773, "Jean Baptiste Pointe Du Sable established a trading post that would become the cornerstone of what we now know as Chicago. Located strategically at the intersection of Lake Michigan and the Chicago River, this post served as a crucial meeting point for traders and Indigenous peoples."],
+[3, 14, 2017, "Smino debut studio album \"blkswn\" became universally acclaimed and named one of Rolling Stone's \"40 Best Rap Albums of the Year\""],
+[3, 15, 2026, "Michael B. Jordan won the Best Actor Oscar for \"Sinners\""],
+[3, 15, 2026, "Autumn Durald Arkapaw became the first woman ever to win the Oscar for Best Cinematography."],
+[3, 15, 2026, "Ryan Coogler became the second Black filmmaker to win the Original Screenplay Oscar."],
+[3, 19, 1939, "Langston Hughes founded the New Negro Theater in Los Angeles, California."],
+[3, 24, 2023, "The Smithsonian launched Afrofuturism: A History of Black Futures. This exhibit highlighted decades of transformative Black cultural identity and Afrofuturist fashion across the diaspora."],
+[3, 25, 1843, "Explorer Jacob Dodson, a free-born Black man from Washington, D.C., sets out in Search of the Northwest Passage at the age 18."],
+[3, 28, 1987, "Don Cornelius launched the inaugural Soul Train Music Awards due to American award shows historically overlooking R&B and rap. It was the first live awards show to recognize rap music, featuring iconic performances from legends like Whitney Houston and Stevie Wonder."],
+[3, 29, 2026, "The viral \"Not Tonight\" dance challenge (often called #theriko) was created by TikTok creator Riko."],
+[4, 2, 1984, "Georgetown University men's basketball coach John Thompson Jr. became the first Black head coach to win an NCAA Division I men's basketball championship."],
+[4, 3, 2006, "Robin Givhan made journalism history by winning the Pulitzer Prize for Criticism, marking the first time the award was given to a fashion writer."],
+[4, 4, 2014, "Lupita Nyong'o was announced as Lancôme's first Black global brand ambassador."],
+[4, 5, 2012, "Scandal premiered and Kerry Washington became the first Black woman to lead a U.S. network drama in nearly 40 years. Olivia Pope changed the visual language of Black women on primetime television."],
+[4, 8, 1974, "Atlanta Braves slugger Hank Aaron hit his 715th career home run against the Los Angeles Dodgers, breaking Babe Ruth’s long-standing all-time home run record."],
+[4, 9, 2026, "\"The 4 in the 5\" makes their first post on IG & Tik Tok : a viral TikTok series that follows four young women, Yvanna, Madisen, Drew, and Gabriela, who document the lives and friendships of four young women across New York City's five boroughs."],
+[4, 10, 2026, "Grace Ladoja becomes first African woman to design a shoe for Nike."],
+[4, 11, 1881, "Spelman College, one of the nation's premier Historically Black Colleges and Universities (HBCUs) for women, was founded in Atlanta, Georgia."],
+[4, 13, 1964, "Sidney Poitier made history as the first Black person to win the Academy Award for Best Actor."],
+[4, 14, 2026, "Doja Cat becomes the first female rapper to headline Coachella."],
+[4, 15, 1990, "In Living Color premiered on Fox."],
+[4, 15, 2026, "Celia Cruz is the Rock & Roll Hall of Fame's first predominantly Spanish-language inductee."],
+[4, 18, 1980, "Zimbabwe officially achieved independence from the United Kingdom, ending decades of white-minority rule under the unrecognized state of Rhodesia."],
+[4, 18, 2026, "Ryan Coogler's \"Sinners\" opened in theaters nationwide."],
+[4, 19, 1999, "The Boondocks made its national syndicated newspaper debut before it appeared on Adult Swim years later."],
+[4, 20, 1939, "Billie Holiday released her haunting and historically significant rendition of \"Strange Fruit,\" a powerful protest song against lynchings."],
+[4, 21, 2000, "Love & Basketball was released. It eventually became such an enduring Black film that the Library of Congress selected it for the National Film Registry."],
+[4, 23, 1903, "Entrepreneur and financier Maggie Lena Walker chartered the St. Luke Penny Savings Bank in Richmond, Virginia, becoming the first Black woman in the United States to establish and serve as president of a bank."],
+[4, 26, 1994, "OutKast released their groundbreaking debut album, Southernplayalisticadillacmuzik."],
+[4, 28, 1971, "Samuel L. Gravely, Jr. became the first Black U.S. Navy admiral in the entire history of the U.S. Navy."],
+[4, 30, 1963, "Inspired by the American Civil Rights Movement, the Bristol Bus Boycott began in Bristol, England, protesting the Bristol Omnibus Company's refusal to employ Black and Asian bus crews."],
+[5, 1, 2024, "The Kendrick Lamar–Drake rap feud dominated internet culture following the release of \"Euphoria\" on April 30, sparking widespread discussion, memes, and reactions across social media."],
+[5, 2, 1990, "Technology pioneer Art McGee launched the Black Information Network, an early electronic mailing list and online resource connecting Black technologists, journalists, and activists."],
+[5, 3, 1970, "Essence magazine published its debut issue, changing the landscape of fashion and lifestyle media by catering directly to upscale African American women."],
+[5, 4, 1961, "The \"Freedom Rides\" began, as civil rights activists boarded interstate buses in Washington, D.C., to challenge segregated facilities in the American South."],
+[5, 4, 2026, "Beyoncé and Venus Williams co-chaired the Met Gala."],
+[5, 5, 2025, "The Costume Institute at the Metropolitan Museum of Art hosted its annual gala focused on Black dandyism and identity, marking the first time in Met Gala history that the central theme exclusively honored Black fashion design and culture."],
+[5, 6, 2013, "Jason Collins became the first active openly gay athlete in the four major North American professional sports leagues."],
+[5, 6, 2026, "Kwanza Jones becomes MLB’s first Black woman majority owner with $3.9 billion Padres deal."],
+[5, 7, 2026, "Olivia Connie-Perkins becomes the first person at her school to get accepted into an Ivy League college (Brown University)."],
+[5, 10, 1930, "The National Pan-Hellenic Council (NPHC), the collective organization of the \"Divine Nine\" historically Black fraternities and sororities, was formed."],
+[5, 17, 1875, "​Oliver Lewis ,the African American jockey who rode the colt Aristides, won the first Kentucky Derby."],
+[5, 18, 1896, "Supreme Court ruling in Plessy v. Ferguson established the legal doctrine that state-mandated segregation of races was constitutional, provided that the separate facilities were equal."],
+[5, 21, 1972, "The legendary Notorious B.I.G. (born Christopher Wallace) was born in Brooklyn."],
+[5, 21, 2022, "Simone Leigh Opens Historic U.S. Pavilion: Simone Leigh became the first Black woman to officially represent the United States at the Venice Biennale, winning a Golden Lion for her monumental bronze sculptures."],
+[5, 22, 2019, "Yemi Kolawole became the first Black woman to graduate from Duke University with a degree in biophysics."],
+[5, 24, 1950, "Nat 'Sweetwater' Clifton signed with the New York Knicks, becoming the first Black player to sign a contract and also play in the National Basketball Association."],
+[5, 27, 2026, "The Brandon Blackwood x Olandria collaboration launches including a viral, limited-edition handbag and accessory collection created in partnership with reality TV personality Olandria Carthen."],
+[5, 29, 1901, "Granville T. Woods patents overhead conducting system for the electric railway."],
+[5, 30, 2000, "Panama officially established Día de la Etnia Negra Nacional (National Black Ethnicity Day) by law."],
+[6, 1, 1968, "Conductor Henry Lewis became the first Black musical director of a major American symphony orchestra, taking the helm of the New Jersey Symphony."],
+[6, 4, 1972, "Angela Davis was acquitted of all murder, kidnapping, and conspiracy charges, marking a historic victory for Black liberation and political resistance."],
+[6, 7, 2013, "Kaytranada hosts a Montreal Boiler Room set featuring a performance from Shay Lia."],
+[6, 7, 2014, "The TV show Power, co-created and executive produced by Curtis \"50 Cent\" Jackson, officially premiered on the Starz network."],
+[6, 7, 2026, "WNBA star Brittney Sykes, made league history by scoring 221 points in the franchise’s first 11 games, the most ever by a player on a WNBA expansion team."],
+[6, 13, 2026, "Jalen Brunson scored 45 points in the Knicks' championship-clinching game, setting a franchise record for points in a title-clinching victory."],
+[6, 15, 1921, "Pilot Bessie Coleman became the first Black woman to receive a pilot's license."],
+[6, 19, 1995, "Founded by David Ellington, NetNoir debuted as \"the first Black online and multimedia service\", cultivating Black culture, chat, and content first on AOL and later on the World Wide Web."],
+[6, 19, 2026, "The Obama Presidential Center opens to the public."],
+[6, 19, 1865, "Union troops arrived in Galveston, Texas, announcing the end of slavery and inspiring what is now celebrated as Juneteenth."],
+[6, 20, 2013, "KESH launched her limited-edition collection with American Apparel, defining a cultural moment at the intersection of independent art, streetwear, and mainstream fashion."],
+[6, 21, 2012, "Dom Kennedy Released His Sixth Mixtape ‘Yellow Album’."],
+[6, 21, 2014, "The wildly popular phrase \"on fleek\" went viral after Vine creator Peaches Monroee uploaded her iconic six-second video \"Eyebrows on Fleek\"."],
+[6, 21, 2025, "Content creator Juhm popularized the phrase \"body matcha\" on TikTok."],
+[6, 22, 1947, "Octavia E. Butler was born in Pasadena california, becoming the first science fiction writer to receive a MacArthur “Genius” Grant and one of the most influential Black speculative fiction authors in history."],
+[6, 22, 2026, "Earthsignchels (Chelsea Clark) curated the first-ever set design in COLORS history for her performance of “Daddy Died."],
+[6, 23, 2026, "Daniel Cressy became the first person in Louisiana reported to be functionally cured of sickle cell disease using gene-editing therapy at 23."],
+[6, 26, 1975, "Samuel Blanton Rosser becomes first African American certified in pediatric surgery."],
+[6, 28, 2026, "Kendrick Lamar won Best Male Hip Hop Artist for a record ninth time at the BET Awards."],
+[6, 28, 2026, "Ms. Lauryn Hill received the inaugural Living Legend Icon Award at the BET Awards."],
+[7, 3, 2019, "California became the first state to sign the CROWN Act into law, making it illegal to discriminate against Black people for how they wear their hair."],
+[7, 4, 1881, "Booker T. Washington opened the Tuskegee Normal School for Colored Teachers, the institution that later became Tuskegee University."],
+[7, 6, 1957, "Althea Gibson won the women's singles title at Wimbledon, becoming the first African American tennis player to win the prestigious championship."],
+[7, 8, 2001, "Venus became the first woman to win consecutive Wimbledon Championships since 1995-96 and the first Black woman to win Wimbledon since back-to-back winner Althea Gibson, 1957-1958."],
+[7, 11, 2026, "Night two of Jay-Z's Yankee Stadium residency sold 45,832 tickets, breaking the all-time record for the most tickets ever sold for a single concert at the venue."],
+[7, 12, 1949, "Inventor extraordinaire Frederick McKinley Jones patents the air conditioning unit (Patent No. 2475841)."],
+[7, 13, 2013, "Activist Alicia Garza posted a message on Facebook containing the phrase \"Black lives matter\" after the acquittal of George Zimmerman."],
+[7, 19, 1977, "Janelle Penny Commissiong-Chow becomes the first Black Miss Universe in Santo Domingo, Dominican Republic, breaking a major racial barrier as the first Black woman to win the historic title."],
+[7, 21, 2026, "Keke Palmer interviewed Oprah Winfrey on an episode of Baby, This Is Keke Palmer."],
+[8, 1, 1966, "Marie Van Brittan Brown and Albert Brown filed the patent application, which they eventually received, for their pioneering home security system, laying the foundation for modern residential security technology."],
+[8, 7, 1948, "Alice Coachman becomes the first Black woman from any country to win an Olympic gold medal."],
+[8, 8, 1988, "Naomi Campbell became the first Black model to appear on the cover of French Vogue, a breakthrough secured with backing from designer Yves Saint Laurent."],
+[8, 9, 1936, "Track and field star Jesse Owens won his fourth gold medal at the Berlin Summer Olympics."],
+[8, 10, 1920, "Mamie Smith recorded \"Crazy Blues,\" the first commercially successful blues recording by a Black singer, launching the classic blues recording era."],
+[8, 11, 2026, "Erykah Badu and Ms. Lauryn Hill posed for their first-ever joint editorial portrait for Outlander Magazine."],
+[8, 14, 2018, "Beyoncé appeared on the cover of Vogue's September 2018 issue, photographed by Tyler Mitchell, who became the first Black photographer to shoot the cover of American Vogue."],
+[8, 16, 2020, "Lovecraft Country, a horror-drama television series that blends the cosmic, supernatural monsters of H.P. Lovecraft with the real-world terrors of Jim Crow America, premiered."],
+[8, 20, 2016, "Frank Ocean released Blonde, his first independently released studio album, just one day after fulfilling his contract with Def Jam. The album debuted at No. 1 on the Billboard 200."],
+[8, 21, 1791, "The Haitian Revolution begins and this revolt eventually led to the founding of Haiti, the world's first free Black republic."],
+[8, 25, 1961, "Motown released its first number-one Billboard hit, \"Please Mr. Postman\" by The Marvelettes."],
+[8, 30, 1967, "Thurgood Marshall was confirmed as the first Black Justice of the United States Supreme Court."],
+[8, 30, 1983, "Guion Bluford becomes the first Black American to travel into space. NASA identifies STS-8's Aug. 30 launch as the milestone."],
+[9, 1, 1773, "Phillis Wheatley's historic collection, \"Poems on Various Subjects, Religious and Moral\", was published in London, making her the first African American to publish a book of poetry."],
+[9, 1, 1999, "BlackPlanet officially launched, becoming one of the earliest and most influential online communities created for Black users years before MySpace and Facebook."],
+[9, 6, 2016, "The critically acclaimed FX comedy-drama series \"Atlanta\", created by and starring Donald Glover, premiered."],
+[9, 9, 1915, "Carter G. Woodson founded the Association for the Study of Negro Life and History (ASNLH), the organization that later established Negro History Week and inspired today's Black History Month."],
+[9, 9, 1968, "Arthur Ashe Jr. won the U.S. Open singles title, becoming the first Black man to win the tournament and the first Black player to win a Grand Slam men's singles title in the open era."],
+[9, 15, 2017, "Michelle De Leon founded World Afro Day to celebrate Afro-textured hair and challenge discrimination against natural hairstyles."],
+[9, 17, 1968, "Diahann Carroll became the first Black woman to star in a network television series (Julia) in a non-stereotypical lead role, portraying a widowed nurse and mother."],
+[9, 17, 2025, "Amy Sherald becomes the first living painter in 50 years to appear solo on the cover of TIME, becoming the inaugural cover star of TIME100 Art, the magazine's first-ever list celebrating the most influential figures in the art world."],
+[9, 17, 2025, "Jaden Smith becomes Christian Louboutin’s first Men’s Creative Director,."],
+[9, 19, 1989, "Gordon Parks's landmark film \"The Learning Tree\" was selected for the inaugural National Film Registry by the Library of Congress."],
+[9, 24, 1987, "A Different World premieres chronicling life at the fictional historically Black Hillman College."],
+[9, 30, 2016, "Solange Releases a Seat at the Table (10 Year Anniversary)."],
+[10, 1, 1990, "Entrepreneur and legal scholar Kamal Al-Mansour launches AfroLink Software, creating specialized databases and software showcasing African and African-American history."],
+[10, 4, 2021, "Bubba Wallace made history as the first Black driver to win a NASCAR Cup Series race since 1963."],
+[10, 7, 2008, "Season 1 of The Real Housewives of Atlanta premiered on Bravo, starring NeNe Leakes, Shereé Whitfield, Kim Zolciak, DeShawn Snow, and Lisa Wu-Hartwell."],
+[10, 11, 1887, "Inventor and businessman Alexander Miles received U.S. Patent No. 371,207 for an innovative mechanism that improved automatic elevator door functioning that significantly increased passenger safety."],
+[10, 11, 2026, "Jamaican dancehall star Popcaan (Andrae Sutherland) secured a U.S. visa, opening the door to American performances and touring."],
+[10, 13, 1914, "Inventor Garrett T. Morgan was officially granted U.S. Patent No. 1,113,675 for his \"Safety Hood and Smoke Protector,\" an early prototype of the modern gas mask. Driven by a desire to protect firefighters from deadly smoke inhalation, Morgan's brilliance saved countless lives and reshaped industrial and military safety."],
+[10, 13, 2019, "Simone Biles made history as the most decorated gymnast of all time, winning her 5th consecutive all-around world gymnastic title and her 25th world medal."],
+[10, 13, 2026, "Druski reportedly set to host Saturday Night Live on Nov 7, becoming the first digital content creator to host the show."],
+[10, 16, 1995, "Nation of Islam leader Louis Farrakhan led the historic Million Man March on the National Mall in Washington, D.C. The massive peaceful gathering brought hundreds of thousands of Black men to Washington, D.C., for a day focused on personal responsibility, family, civic engagement, and community empowerment."],
+[10, 21, 1979, "Lois Alexander Lane established the Black Fashion Museum in Harlem, which later relocated to Washington, D.C., before its collection was permanently acquired by the Smithsonian."],
+[10, 21, 2025, "Grace Wales Bonner was appointed Creative Director of Hermès Menswear, becoming the first woman of Black heritage to lead a major luxury fashion house."],
+[10, 22, 1999, "Phoenix Rising became The Temptations' first album to earn platinum certification from the RIAA."],
+[10, 24, 1970, "\"I'll Be There\" by The Jackson 5 remained at No. 1 on the Billboard Hot 100 during its historic five-week run."],
+[10, 28, 2024, "Tyler, The Creator released his eighth studio album, CHROMAKOPIA, which debuted at No. 1 on the U.S. Billboard 200."],
+[11, 1, 1945, "John H. Johnson published the first issue of Ebony magazine, launching what would become one of the most influential Black-owned publications in the United States."],
+[11, 2, 1930, "Haile Selassie I was crowned Emperor of Ethiopia in a ceremony that later inspired the Rastafari movement in Jamaica."],
+[11, 3, 2021, "\"The Harder They Fall\" is released on Netflix. This stylish Western featured an all-star Black cast including Jonathan Majors, Idris Elba, and Regina King and co-produced by Shawn Carter."],
+[11, 6, 2017, "Telfar Clemens wins the prestigious CFDA/Vogue Fashion Fund Award, securing $400,000 in funding and crucial industry mentorship to expand production."],
+[11, 8, 2025, "OutKast was inducted into the Rock & Roll Hall of Fame."],
+[11, 11, 2022, "Marvel Studios released Black Panther: Wakanda Forever in U.S. theaters which honored Chadwick Boseman's legacy and centered an epic on African and Indigenous-Mesoamerican fictional cultures with a predominantly Black cast."],
+[11, 15, 1898, "Lyda Newman received a U.S. patent for her revolutionary hairbrush design. She was only the third Black woman to ever receive a patent. Her brush featured synthetic bristles, an air chamber for quick drying, and a detachable compartment for effortless cleaning, specifically engineered to better manage and detangle textured hair."],
+[11, 20, 1971, "Isaac Hayes hit No. 1 on the Billboard Hot 100 with the \"Theme from Shaft\". He later became the first Black recipient of an Academy Award in a non-acting category for the song."],
+[11, 24, 2021, "Nigerian medical student and illustrator Chidiebere Ibe went viral after sharing a medical illustration depicting a Black fetus in utero, drawing global attention to the lack of racial representation in medical education."],
+[11, 30, 2021, "Rihanna is named National Hero of Barbados. Prime Minister Mia Mottley conferred the prestigious title ,which includes the honorific \"The Right Excellent\", during the country's historic transition to an independent republic in Bridgetown."],
+[12, 3, 2015, "NBC aired The Wiz Live!, a televised musical featuring an all-Black principal cast that reintroduced a classic work of Black musical theater to a new generation."],
+[12, 5, 2017, "LubainaHimid became the first Black woman to win the Turner Prize, the most prestigious award in Contemporary Art."],
+[12, 6, 1849, "Harriet Tubman escaped from slavery in Dorchester County, Maryland, traveling roughly 90 miles north to Philadelphia, Pennsylvania, using the Underground Railroad to secure her own freedom before returning multiple times to rescue her family."],
+[12, 7, 2021, "Abbott Elementary debuted with a special preview on ABC ahead of its regular series premiere in January."],
+[12, 8, 2019, "Tunzi became the first Black South African woman to win Miss Universe, and her win became especially culturally significant because she competed wearing her natural short hair."],
+[12, 10, 2019, "The popular digital and educational archive platform \"Black Dance History\" was launched on Instagram to document and preserve the roots and lineages of Black vernacular and concert dance."],
+[12, 11, 2009, "Disney's Princess and The Frog opens nationwide, introducing Tiana, its first Black princess and first Black female lead in a Disney animated feature."],
+[12, 12, 2006, "Young Jeezy released his chart-topping album Thug Motivation 102: The Inspiration."],
+[12, 13, 1996, "\"The Preacher's Wife\" starring the iconic duo Denzel Washington and Whitney Houston premiered."],
+[12, 15, 2000, "Eartha Kitt became the first Black woman to voice a lead Disney villain, breaking industry glass ceilings with her performance in The Emperor’s New Groove. Her \"diva-eccentric\" energy was so transformative that animators frequently rewrote the script and scenes just to keep pace with her brilliant improvisations and creative agency."],
+[12, 17, 2025, "Mickalene Thomas became the first African American artist honored with a major solo exhibition at Paris’s Grand Palais."],
+[12, 21, 2020, "The satirical \"Negro Solstice\" meme gained widespread popularity on Black Twitter, humorously imagining that Black people gained supernatural abilities on the winter solstice."],
+[12, 22, 1995, "\"Waiting to Exhale\" directed by Forest Whitaker and starring Whitney Houston and Angela Bassett, premiered in theaters. It became a cultural touchstone celebrating Black women's humanity, friendship, and resilience."],
+[12, 26, 1966, "Dr. Maulana Karenga introduced Kwanzaa, a week-long celebration honoring African heritage in African-American culture. Observed from Dec. 26 to Jan. 1, Kwanzaa revolves around seven core principles (the Nguzo Saba): Umoja, Kujichagulia, Ujima, Ujamaa, Nia, Kuumba, and Imani."]
+];
+/* the whole archive: every edition's dates */
+const ARCHIVE=M27.concat(M);
+
 /* Paste your Formspree endpoint here, e.g. "https://formspree.io/f/abcdwxyz" */
 const FORM_ENDPOINT="https://formspree.io/f/mrppaaba";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -176,7 +366,7 @@ function showTile(e){
   document.getElementById("tileText").textContent=e[3];
   document.getElementById("tileYear").textContent=e[2];
 }
-if(!reduce&&document.getElementById("tileBody")){
+if(!reduce&&document.getElementById("tileBody")&&!document.querySelector(".story")){
   const body=document.getElementById("tileBody");
   setInterval(()=>{
     if(document.hidden)return;
@@ -186,13 +376,14 @@ if(!reduce&&document.getElementById("tileBody")){
 }
 
 if(document.getElementById("days")){
-/* ---- calendar preview ---- */
-const tabs=document.getElementById("tabs"),days=document.getElementById("days");
-const have=[...new Set(M.map(e=>e[0]))];
+/* ---- calendar: 2027 first, 2026 one tap away ---- */
+const tabs=document.getElementById("tabs"),days=document.getElementById("days"),yrs=document.getElementById("yrs");
+let CUR=M27,curM=1;
 function renderMonth(m){
+  curM=m;
   [...tabs.children].forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.m===m)));
   days.innerHTML="";
-  M.filter(e=>e[0]===m).forEach(e=>{
+  CUR.filter(e=>e[0]===m).forEach(e=>{
     const li=document.createElement("li");
     li.innerHTML='<span class="n"></span><div><span class="y"></span><p></p></div>';
     li.querySelector(".n").textContent=String(e[1]).padStart(2,"0");
@@ -201,14 +392,26 @@ function renderMonth(m){
     days.appendChild(li);
   });
 }
-have.forEach(m=>{
+for(let m=1;m<=12;m++){
   const b=document.createElement("button");
   b.className="tab";b.type="button";b.role="tab";b.dataset.m=m;
   b.textContent=MONTHS[m-1].slice(0,3).toUpperCase();
   b.onclick=()=>renderMonth(m);
   tabs.appendChild(b);
+}
+if(yrs)yrs.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  CUR=b.dataset.y==="2026"?M:M27;
+  yrs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  const k=document.getElementById("calKick");if(k)k.textContent="Inside the "+b.dataset.y+" Archive";
+  const c=document.getElementById("calCount");if(c)c.textContent=CUR.length+" dates";
+  renderMonth(curM);
 });
 renderMonth(1);
+/* editions.html#dates-2026 / #dates-2027 open that year's dates */
+const pickYear=()=>{const m=location.hash.match(/dates-(2026|2027)/);if(!m||!yrs)return;
+  const b=yrs.querySelector('[data-y="'+m[1]+'"]');if(b)b.click();
+  const cal=document.getElementById("calendar");if(cal)cal.scrollIntoView();};
+pickYear();addEventListener("hashchange",pickYear);
 
 }
 if(document.getElementById("form")){
@@ -409,32 +612,15 @@ document.getElementById("wlForm").addEventListener("submit",async ev=>{
    ====================================================== */
 const DOY=(m,d)=>{const t=[0,31,59,90,120,151,181,212,243,273,304,334];return t[m-1]+Math.min(d,m===2?28:31)};
 function momentsFor(m,d){
-  const exact=M.filter(e=>e[0]===m&&e[1]===d);
+  const exact=ARCHIVE.filter(e=>e[0]===m&&e[1]===d);
   if(exact.length)return {exact:true,m,d,list:exact};
   const me=DOY(m,d);let best=null,bd=999;
-  M.forEach(e=>{let k=Math.abs(DOY(e[0],e[1])-me);k=Math.min(k,365-k);if(k<bd){bd=k;best=e}});
-  return {exact:false,m:best[0],d:best[1],list:M.filter(e=>e[0]===best[0]&&e[1]===best[1])};
+  ARCHIVE.forEach(e=>{let k=Math.abs(DOY(e[0],e[1])-me);k=Math.min(k,365-k);if(k<bd){bd=k;best=e}});
+  return {exact:false,m:best[0],d:best[1],list:ARCHIVE.filter(e=>e[0]===best[0]&&e[1]===best[1])};
 }
 const MON3=m=>MONTHS[m-1].slice(0,3).toUpperCase();
 
-/* ---- "Today in Black Standard Time" bar (every page) ---- */
-(function(){
-  const now=new Date(),tm=now.getMonth()+1,td=now.getDate();
-  let r=momentsFor(tm,td);
-  if(!r.exact){ /* look ahead to the next date on the calendar */
-    const me=DOY(tm,td);let best=null,bd=999;
-    M.forEach(e=>{const k=(DOY(e[0],e[1])-me+365)%365;if(k>0&&k<bd){bd=k;best=e}});
-    r={exact:false,m:best[0],d:best[1],list:M.filter(e=>e[0]===best[0]&&e[1]===best[1])};
-  }
-  const e=r.list[0];
-  const bar=document.createElement("a");bar.className="now-bar";bar.href="editions.html#calendar";
-  bar.innerHTML='<span class="now-k"><span class="dot" aria-hidden="true"></span>Now <b class="now-clock"></b></span><span class="now-m"></span>';
-  bar.querySelector(".now-m").textContent=(r.exact?"Today, ":"Coming up "+MON3(r.m)+" "+r.d+", ")+e[2]+": "+e[3];
-  document.body.insertBefore(bar,document.body.firstChild);
-  const c=bar.querySelector(".now-clock");
-  const tick=()=>{const t=new Date();c.textContent=MON3(t.getMonth()+1)+" "+t.getDate()+" · "+t.toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"})};
-  tick();setInterval(tick,1000);
-})();
+/* (the live clock bar was retired in the Dec 2026 redesign) */
 
 /* ---- clock cursor (mouse and trackpad only) ---- */
 (function(){
@@ -612,7 +798,7 @@ if(document.getElementById("commRow")){
    Blocks right-click save, drag-to-desktop and long-press save on the art and calendar images.
    (No website can block screenshots; the full-size files are kept web-sized on purpose.) */
 (function(){
-  const ART_SEL="img, .art-frame, .pg, .strip-item, .y26-pics, .v-imgs, .ed-cover, canvas";
+  const ART_SEL="img, .art-frame, .pg, .strip-item, .y26-pics, .v-imgs, .ed-cover, canvas, .gal-item, .v2-art, .ha-wall";
   const hit=t=>t&&t.closest&&t.closest(ART_SEL);
   document.addEventListener("contextmenu",e=>{if(hit(e.target))e.preventDefault()});
   document.addEventListener("dragstart",e=>{if(hit(e.target))e.preventDefault()});
@@ -621,4 +807,159 @@ if(document.getElementById("commRow")){
     if(n.nodeType!==1)return;if(n.tagName==="IMG")n.setAttribute("draggable","false");
     n.querySelectorAll&&n.querySelectorAll("img").forEach(i=>i.setAttribute("draggable","false"));
   }))).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* ---- home: columns of paintings drifting up and down behind the title ----
+   Each column scrolls on its own loop, alternating direction, and the whole wall
+   eases with the page as you scroll (parallax). */
+/* hidden only on phones (narrow AND touch): narrow laptop windows still get the paintings */
+const IS_PHONE=matchMedia("(max-width:720px) and (pointer:coarse)").matches;
+if(document.getElementById("heroWall")&&!IS_PHONE){
+  /* the opening is the full collection, 2027 and 2026, each painting once */
+  const k27=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  const wall=document.getElementById("heroWall"),srcs=k27.flatMap((k,i)=>["art27/"+k+"-sm.jpg","art/"+ART[i].k+"-sm.jpg"]);
+  const N=matchMedia("(max-width:720px)").matches?3:5,speeds=[62,48,70,54,66];
+  for(let c=0;c<N;c++){
+    const col=document.createElement("div");col.className="ha-col"+(c%2?" up":"");
+    const tr=document.createElement("div");tr.className="ha-strip";tr.style.animationDuration=speeds[c%5]+"s";
+    const pick=srcs.filter((_,i)=>i%N===c); /* every painting appears in exactly one column; the strip repeats only to loop */
+    [...pick,...pick].forEach(s=>{const i=new Image();i.src=s;i.alt="";tr.appendChild(i)});
+    col.appendChild(tr);wall.appendChild(col);
+  }
+  if(!reduce){
+    const cols=[...wall.children];let ticking=false;
+    addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+      const y=scrollY;cols.forEach((c,i)=>c.style.transform=`translateY(${y*(i%2?-.18:.12)}px)`);
+      wall.style.opacity=Math.max(0,1-y/700);ticking=false})},{passive:true});
+  }
+}
+
+/* ---- loading screen: split-flap board, shown once per visit, then fades ---- */
+(function(){
+  const ld=document.getElementById("ld");if(!ld)return;
+  document.body.classList.add("loading");
+  const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const cells=[...ld.querySelectorAll(".ld-fl:not(.colon)")];
+  const flip=async(c,i)=>{const s=c.querySelector("span"),final=s.textContent,n=reduce?1:14+i*7;
+    for(let k=0;k<n;k++){s.textContent=k===n-1?final:CH[(Math.random()*CH.length)|0];
+      c.classList.remove("tick");void c.offsetWidth;c.classList.add("tick");await wait(55+k*3)}};
+  let loaded=document.readyState==="complete";if(!loaded)addEventListener("load",()=>loaded=true,{once:true});
+  const close=()=>{ld.classList.add("out");document.body.classList.remove("loading");
+    try{sessionStorage.setItem("bstSeen","1")}catch(e){}setTimeout(()=>ld.remove(),700)};
+  (async()=>{
+    await Promise.all(cells.map(flip));
+    document.getElementById("ldCap").classList.add("on");
+    await wait(reduce?200:900);
+    while(!loaded)await wait(100);
+    close();
+  })();
+  setTimeout(close,7000); /* never block the page for long */
+})();
+
+
+/* ---- home: today in the archive, and "show me another" ---- */
+if(document.querySelector(".story")&&document.getElementById("tileBody")){
+  const now=new Date(),r=momentsFor(now.getMonth()+1,now.getDate());
+  const kick=document.getElementById("tileKick"),body=document.getElementById("tileBody");
+  const put=(e,label)=>{showTile(e);kick.textContent=label};
+  put(r.list[0],r.exact?"Today in the archive":"Closest to today");
+  document.getElementById("tileNext").onclick=()=>{
+    const e=ARCHIVE[(Math.random()*ARCHIVE.length)|0];
+    body.classList.add("out");setTimeout(()=>{put(e,"From the archive");body.classList.remove("out")},reduce?0:300);
+  };
+}
+
+/* ---- home: the paintings, full size, as a sideways gallery ---- */
+if(document.getElementById("gal")){
+  const g=document.getElementById("gal");
+  /* the date each painted moment happened (from the archive's own research) */
+  const WHEN={jan:"January 1, 2024",feb:"February 26, 2017",mar:"March 14, 2022",apr:"April 6, 1909",may:"June 2, 2014",jun:"March 26, 2018",
+    jul:"July 21, 2024",aug:"June 10, 1972",sep:"October 9, 2016",oct:"October 15, 1966",nov:"November 29, 1982",dec:"January 10, 2023"};
+  /* 2027: Fritz von Eric's paintings for Version 2 (from the 2027 Figma file, white border trimmed) */
+  const ART27=[
+    ["jan","January 22, 2026","Sinners","Ryan Coogler's Sinners becomes the most Oscar-nominated film in history."],
+    ["feb","February 15, 2024","Zendaya","Zendaya and stylist Law Roach turn Thierry Mugler's archival 1995 robot suit into a global moment at the Dune: Part Two premiere."],
+    ["mar","March 14, 2017","Smino","Smino's debut album blkswn makes his St. Louis roots the center of something new."],
+    ["apr","April 9, 2026","The 4 in the 5","Yvanna, Madisen, Drew and Gabriela make their first post and turn Black female friendship in New York into the main attraction."],
+    ["may","May 17, 1875","Oliver Lewis","Oliver Lewis rides Aristides to win the first Kentucky Derby."],
+    ["jun","June 19, 2026","The Obama Presidential Center","Barack and Michelle Obama open the Obama Presidential Center to the public on Chicago's South Side, on Juneteenth."],
+    ["jul","July 3, 2019","The CROWN Act","California becomes the first state to ban discrimination based on natural hair."],
+    ["aug","August 10, 1920","Mamie Smith","Mamie Smith records \u201cCrazy Blues,\u201d the first commercially successful blues recording by a Black singer."],
+    ["sep","September 30, 2016","Solange","Solange releases A Seat at the Table, and \u201cCranes in the Sky\u201d with it."],
+    ["oct","October 21, 2025","Grace Wales Bonner","Grace Wales Bonner is appointed creative director of Herm\u00e8s menswear."],
+    ["nov","","Olamide Olowe","Olamide Olowe becomes the youngest Black woman to raise $10 million for her skincare brand, Topicals."],
+    ["dec","December 3, 2015","The Wiz Live!","NBC's The Wiz Live! brings a landmark of Black theater to a new generation with an all-Black cast."]
+  ];
+  /* January hangs in the calendar section below, so the gallery starts in February */
+  const items=ART27.filter(([k])=>k!=="jan").map(([k,when,title,note])=>({src:"art27/"+k+".jpg",when:when?when+" \u00b7 2027 Archive":"2027 Archive",title,note}))
+    ;
+  items.forEach((it,i)=>{
+    const f=document.createElement("figure");f.className="gal-item";
+    const im=new Image();im.src=it.src;im.alt=it.title+", painted by Fritz von Eric";im.loading=i<3?"eager":"lazy";
+    const c=document.createElement("figcaption");c.innerHTML='<span class="label"></span><b></b>';
+    c.children[0].textContent=it.when;c.children[1].textContent=it.title;
+    f.appendChild(im);f.appendChild(c);g.appendChild(f);
+  });
+  const step=d=>{const w=g.querySelector(".gal-item").offsetWidth+24;g.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})};
+  document.getElementById("galPrev").onclick=()=>step(-1);document.getElementById("galNext").onclick=()=>step(1);
+  g.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+}
+
+/* ---- home: the scale of the archive, decade by decade ---- */
+if(document.getElementById("tl")){
+  const seen=new Set(),all=[];
+  ARCHIVE.forEach(e=>{const k=e[0]+"-"+e[1]+"-"+e[2];if(!seen.has(k)){seen.add(k);all.push(e)}});
+  all.sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1]);
+  document.getElementById("nMoments").textContent=all.length;
+  document.getElementById("nYears").textContent=(new Date().getFullYear()-all[0][2]);
+  const decs={};all.forEach(e=>{const d=Math.floor(e[2]/10)*10;(decs[d]=decs[d]||[]).push(e)});
+  const k0=Math.floor(all[0][2]/10)*10,k1=Math.floor(all[all.length-1][2]/10)*10,keys=[];
+  for(let d=k0;d<=k1;d+=10){keys.push(d);decs[d]=decs[d]||[]}
+  const max=Math.max(...keys.map(k=>decs[k].length));
+  const hint=document.querySelector(".scale-hint");if(hint)hint.textContent="From "+all[0][2]+" to now. Tap a decade to open it.";
+  const tl=document.getElementById("tl"),open=document.getElementById("tlOpen");
+  const show=(d,btn)=>{
+    tl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
+    open.innerHTML='<div class="tl-h"><b></b><span class="label"></span></div><ul class="tl-list"></ul>';
+    open.querySelector("b").textContent=d+"s";open.querySelector(".label").textContent=decs[d].length+(decs[d].length===1?" moment":" moments");
+    const ul=open.querySelector("ul");
+    decs[d].slice().reverse().forEach(e=>{const li=document.createElement("li");li.innerHTML='<span class="y"></span><span></span>';
+      li.firstChild.textContent=MONTHS[e[0]-1].slice(0,3)+" "+e[1]+", "+e[2];li.lastChild.textContent=e[3];ul.appendChild(li)});
+  };
+  keys.forEach(d=>{
+    const b=document.createElement("button");b.type="button";b.className="tl-d";b.setAttribute("role","tab");
+    b.setAttribute("aria-label",d+"s, "+decs[d].length+" moments");
+    b.innerHTML='<span class="tl-bar"></span><span class="tl-y"></span>';
+    b.querySelector(".tl-bar").style.height=(decs[d].length?Math.max(4,Math.round(decs[d].length/max*100)):1)+"%";
+    if(!decs[d].length){b.disabled=true;b.classList.add("empty")}
+    b.querySelector(".tl-y").textContent=(d%50===0||d===keys[0]||d===keys[keys.length-1])?String(d):"";
+    b.onclick=()=>show(d,b);tl.appendChild(b);
+  });
+  const last=tl.lastElementChild;show(keys[keys.length-1],last);
+}
+
+
+/* ---- stronger artwork protection (Dec 2026) ----
+   - copy, cut and "save page" / "print" shortcuts are blocked while art is on screen
+   - images can't be selected, so they can't be copied and pasted
+   - the art hides when the page is printed or saved as PDF
+   - the art blurs when a screenshot shortcut starts
+     (Cmd+Shift on Mac, Print Screen / Win+Shift on Windows).
+   No website can fully stop screenshots, especially on phones: this makes it harder, not impossible. */
+(function(){
+  const root=document.documentElement;
+  const shield=on=>root.classList.toggle("art-shield",on);
+  document.addEventListener("copy",e=>{const s=getSelection();if(!s||!s.toString().trim()||document.querySelector(".art-shield")){e.preventDefault()}});
+  document.addEventListener("cut",e=>e.preventDefault());
+  document.addEventListener("selectstart",e=>{if(e.target.closest&&e.target.closest("img, figure, .gal, .ha-wall, .v2-art, canvas"))e.preventDefault()});
+  let t;
+  const flash=()=>{shield(true);clearTimeout(t);t=setTimeout(()=>shield(false),2500)};
+  addEventListener("keydown",e=>{
+    const k=(e.key||"").toLowerCase();
+    if((e.metaKey||e.ctrlKey)&&["s","p","c"].includes(k)&&!(k==="c"&&(getSelection()||"").toString().trim())){e.preventDefault();if(k!=="c")flash()}
+    if(e.key==="PrintScreen"||(e.metaKey&&e.shiftKey)||(e.ctrlKey&&e.shiftKey&&k==="s"))flash();
+  });
+  addEventListener("keyup",e=>{if(e.key==="PrintScreen"){flash();try{navigator.clipboard&&navigator.clipboard.writeText("")}catch(_){}}});
+  /* (no blur on window focus loss: in embedded previews and split screens it hid the art from real visitors) */
+  document.addEventListener("visibilitychange",()=>shield(document.hidden));
 })();
