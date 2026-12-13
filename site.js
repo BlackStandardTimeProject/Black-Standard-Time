@@ -981,17 +981,17 @@ if(document.getElementById("tl")){
   document.addEventListener("visibilitychange",()=>shield(document.hidden));
 })();
 
-/* ---- home: how we define history ----
+/* ---- home: what sets the standard ----
    Four lenses as tabs. Each shows a moment from the archive on a split-flap date, beside one of
    Fritz von Eric's paintings. Plays on its own while in view, until someone touches it. */
 if(document.getElementById("defStage")){
   const by=t=>t+", painted by Fritz von Eric";
   /* [month, day, year, moment, painting, painting caption] */
   const WHAT=[
-    ["Art","Moments where Black creative work changed how the world sees us: a painting, a record, a cover, a runway, a performance."],
-    ["Innovation","Moments where someone did it first: a patent, a company, a discovery, a door that opened and stayed open for whoever came next."],
-    ["Joy","Moments worth celebrating: births, founding days, wins and parties. Days that feel good to remember."],
-    ["Culture","Moments that shaped how we look, sound and talk: the album, the premiere, the outfit, the dance that went everywhere."]
+    ["Art","The work that made the world look twice. A painting, a record, a cover, a runway, a performance: anything Black creativity put into the world that changed what people thought was beautiful, possible or worth paying attention to."],
+    ["Innovation","The first time it was done. A patent, a company, a discovery, a seat at a table that didn’t exist before. We count doors that opened and stayed open for whoever came next."],
+    ["Joy","The days worth celebrating. Births, founding days, wins, firsts and the parties that followed. If remembering it makes you proud, it belongs here."],
+    ["Culture","How we look, sound and talk, and how everyone else ended up copying it. The album, the premiere, the outfit, the slang, the dance that went everywhere."]
   ];
   const LENS=[
     [[8,10,1920,"Mamie Smith records “Crazy Blues,” the first commercially successful blues recording by a Black singer.","art27/aug.jpg",by("Mamie Smith")],
@@ -1036,7 +1036,7 @@ if(document.getElementById("defStage")){
       else{img.onload=()=>img.classList.remove("out");img.src=e[4]}},reduce?0:300)};
   const pick=(i,focus)=>{li=i;mi=0;
     tabs.forEach((t,k)=>{t.setAttribute("aria-selected",String(k===i));t.tabIndex=k===i?0:-1});
-    whatH.textContent="The "+WHAT[i][0]+" lens";what.textContent=WHAT[i][1];
+    whatH.textContent="Standard 0"+(i+1)+" \u00b7 "+WHAT[i][0];what.textContent=WHAT[i][1];
     stage.setAttribute("aria-labelledby",tabs[i].id);if(focus)tabs[i].focus();restartBar();show()};
   const stop=()=>{auto=false;root.classList.remove("auto");clearInterval(timer)};
   const play=()=>{if(reduce||auto)return;auto=true;root.classList.add("auto");restartBar();

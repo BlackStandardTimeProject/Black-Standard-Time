@@ -690,7 +690,7 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .def-head .ch-h{margin:0}
 .def-lede{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--grey);max-width:26em}
 .def-lenses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.def-l{position:relative;display:grid;gap:8px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 0 0;color:var(--grey);cursor:pointer;font:inherit;transition:color .3s ease}
+.def-l{position:relative;display:grid;align-content:start;gap:8px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 0 0;color:var(--grey);cursor:pointer;font:inherit;transition:color .3s ease}
 .def-l b{font:500 clamp(26px,3vw,46px)/.95 var(--grot);text-transform:uppercase;letter-spacing:-.035em;color:#4A4A4F;transition:color .3s ease}
 .def-l span{font-size:14px;line-height:1.35}
 .def-l:hover b{color:var(--grey)}
