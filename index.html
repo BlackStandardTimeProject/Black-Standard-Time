@@ -58,15 +58,36 @@
   </div>
 </section>
   
-<!-- 2 · the lens -->
-<section class="ch ch-lens" aria-labelledby="lensH">
+<!-- 2 · how we define history (interactive: pick a lens, flip through moments) -->
+<section class="ch ch-lens ch-def" id="define" aria-labelledby="lensH">
   <div class="wrap">
-    <h2 id="lensH" class="ch-h">How we choose the dates</h2>
-    <div class="choose">
-      <article><span class="label">01</span><h3>Art</h3><p>Work that changed how the world sees us: a painting, a cover, a runway, a performance.</p><p class="eg"><b>Aug 10, 1920</b> Mamie Smith records “Crazy Blues.”</p></article>
-      <article><span class="label">02</span><h3>Innovation</h3><p>Firsts, patents and founders. Doors that opened and stayed open.</p><p class="eg"><b>Feb 2, 1897</b> Alfred L. Cralle patents the ice cream scoop.</p></article>
-      <article><span class="label">03</span><h3>Joy</h3><p>Births, founding days, wins and celebrations. If a moment centers violence or loss, it isn’t for this archive.</p><p class="eg"><b>Jun 17, 2021</b> Juneteenth becomes a federal holiday.</p></article>
-      <article><span class="label">04</span><h3>Culture</h3><p>The album, the premiere, the dance that went everywhere. How we look, sound and talk.</p><p class="eg"><b>Dec 3, 2015</b> The Wiz Live! airs with an all-Black cast.</p></article>
+    <div class="def-head">
+      <h2 id="lensH" class="ch-h">How we define history</h2>
+      <p class="def-lede">Black history is usually told starting from what was taken. We start from what was made. A moment earns its place in the archive through one of four lenses.</p>
+    </div>
+    <div class="def">
+      <div class="def-lenses" role="tablist" aria-label="The four lenses">
+        <button type="button" role="tab" class="def-l" id="defT0" aria-controls="defStage" aria-selected="true" data-what="Work that changed how the world sees us: a painting, a cover, a runway, a performance."><span class="label">01</span><b>Art</b><i class="def-prog"></i></button>
+        <button type="button" role="tab" class="def-l" id="defT1" aria-controls="defStage" aria-selected="false" tabindex="-1" data-what="Firsts, patents and founders. Doors that opened and stayed open."><span class="label">02</span><b>Innovation</b><i class="def-prog"></i></button>
+        <button type="button" role="tab" class="def-l" id="defT2" aria-controls="defStage" aria-selected="false" tabindex="-1" data-what="Births, founding days, wins and celebrations. The days worth throwing a party for."><span class="label">03</span><b>Joy</b><i class="def-prog"></i></button>
+        <button type="button" role="tab" class="def-l" id="defT3" aria-controls="defStage" aria-selected="false" tabindex="-1" data-what="The album, the premiere, the dance that went everywhere. How we look, sound and talk."><span class="label">04</span><b>Culture</b><i class="def-prog"></i></button>
+      </div>
+      <div class="def-stage" id="defStage" role="tabpanel" aria-labelledby="defT0">
+        <figure class="def-art"><img id="defImg" src="art27/aug.jpg" alt="" loading="lazy"><figcaption class="label" id="defCap"></figcaption></figure>
+        <div class="def-card">
+          <p class="def-what" id="defWhat">Work that changed how the world sees us: a painting, a cover, a runway, a performance.</p>
+          <div class="def-board" id="defBoard" aria-hidden="true"></div>
+          <p class="def-moment" id="defMoment" aria-live="polite"><span class="sr" id="defWhen"></span><span id="defText">Mamie Smith records “Crazy Blues,” the first commercially successful blues recording by a Black singer.</span></p>
+          <div class="def-ctrl">
+            <span class="def-dots" id="defDots" aria-hidden="true"></span>
+            <button type="button" class="btn ghost" id="defNext">Another moment <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="def-rule">
+      <p class="label">The rule</p>
+      <p class="def-rule-t"><s>Trauma as the baseline.</s> <span>If a moment centers violence or loss, it isn’t for this archive.</span></p>
     </div>
     <div class="see-dates">
       <a class="btn ghost" href="#explore">View the timeline</a>
