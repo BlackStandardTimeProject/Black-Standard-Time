@@ -988,10 +988,10 @@ if(document.getElementById("defStage")){
   const by=t=>t+", painted by Fritz von Eric";
   /* [month, day, year, moment, painting, painting caption] */
   const WHAT=[
-    ["art","Work that changed how the world sees us: a painting, a record, a cover, a runway, a performance."],
-    ["innovation","Firsts, patents, founders and explorers. Doors that opened and stayed open for whoever came next."],
-    ["joy","Births, founding days, wins and celebrations. The days worth throwing a party for."],
-    ["culture","The album, the premiere, the look, the dance that went everywhere. How we look, sound and talk."]
+    ["Art","Moments where Black creative work changed how the world sees us: a painting, a record, a cover, a runway, a performance."],
+    ["Innovation","Moments where someone did it first: a patent, a company, a discovery, a door that opened and stayed open for whoever came next."],
+    ["Joy","Moments worth celebrating: births, founding days, wins and parties. Days that feel good to remember."],
+    ["Culture","Moments that shaped how we look, sound and talk: the album, the premiere, the outfit, the dance that went everywhere."]
   ];
   const LENS=[
     [[8,10,1920,"Mamie Smith records “Crazy Blues,” the first commercially successful blues recording by a Black singer.","art27/aug.jpg",by("Mamie Smith")],
@@ -1036,7 +1036,7 @@ if(document.getElementById("defStage")){
       else{img.onload=()=>img.classList.remove("out");img.src=e[4]}},reduce?0:300)};
   const pick=(i,focus)=>{li=i;mi=0;
     tabs.forEach((t,k)=>{t.setAttribute("aria-selected",String(k===i));t.tabIndex=k===i?0:-1});
-    whatH.textContent="What counts as "+WHAT[i][0];what.textContent=WHAT[i][1];
+    whatH.textContent="The "+WHAT[i][0]+" lens";what.textContent=WHAT[i][1];
     stage.setAttribute("aria-labelledby",tabs[i].id);if(focus)tabs[i].focus();restartBar();show()};
   const stop=()=>{auto=false;root.classList.remove("auto");clearInterval(timer)};
   const play=()=>{if(reduce||auto)return;auto=true;root.classList.add("auto");restartBar();
