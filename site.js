@@ -987,15 +987,25 @@ if(document.getElementById("tl")){
 if(document.getElementById("defStage")){
   const by=t=>t+", painted by Fritz von Eric";
   /* [month, day, year, moment, painting, painting caption] */
+  const WHAT=[
+    ["art","Work that changed how the world sees us: a painting, a record, a cover, a runway, a performance."],
+    ["innovation","Firsts, patents, founders and explorers. Doors that opened and stayed open for whoever came next."],
+    ["joy","Births, founding days, wins and celebrations. The days worth throwing a party for."],
+    ["culture","The album, the premiere, the look, the dance that went everywhere. How we look, sound and talk."]
+  ];
   const LENS=[
-    [[8,10,1920,"Mamie Smith records “Crazy Blues.”","art27/aug.jpg",by("Mamie Smith")],
-     [9,30,2016,"Solange releases A Seat at the Table.","art27/sep.jpg",by("Solange")]],
-    [[4,6,1909,"Matthew Henson reaches the North Pole.","art/apr.jpg",by("Matthew Henson")],
-     [2,15,2024,"Zendaya and Law Roach bring archival Mugler to the Dune: Part Two premiere.","art27/feb.jpg",by("Zendaya")]],
-    [[6,10,1972,"Soul Train airs its first national episode.","art/aug.jpg",by("Soul Train")],
-     [7,21,2024,"Serena Page and Kordell Beckham win Love Island USA.","art/jul.jpg",by("Serena Page & Kordell Beckham")]],
-    [[12,3,2015,"The Wiz Live! airs with an all-Black cast.","art27/dec.jpg",by("The Wiz Live!")],
-     [7,3,2019,"California signs the CROWN Act, protecting Black hair.","art27/jul.jpg",by("The CROWN Act")]]
+    [[8,10,1920,"Mamie Smith records “Crazy Blues,” the first commercially successful blues recording by a Black singer.","art27/aug.jpg",by("Mamie Smith")],
+     [9,30,2016,"Solange releases A Seat at the Table, and “Cranes in the Sky” with it.","art27/sep.jpg",by("Solange")],
+     [2,26,2017,"Moonlight wins Best Picture, the first all-Black-cast LGBTQ film to take the Academy's highest honor.","art/feb.jpg",by("Moonlight")]],
+    [[4,6,1909,"Matthew Henson becomes one of the first people to reach the North Pole.","art/apr.jpg",by("Matthew Henson")],
+     [1,1,2024,"Donye Taylor launches Nuclei, a home goods brand that sells philosophies as products.","art/jan.jpg",by("Donye Taylor")],
+     [3,26,2018,"Virgil Abloh is named artistic director of Louis Vuitton menswear, the first person of African descent to lead design at the house.","art/jun.jpg",by("Virgil Abloh")]],
+    [[6,10,1972,"Soul Train airs its first national episode, and Black joy goes coast to coast every Saturday.","art/aug.jpg",by("Soul Train")],
+     [7,21,2024,"Serena Page and Kordell Beckham become the first Black couple to win Love Island USA.","art/jul.jpg",by("Serena Page & Kordell Beckham")],
+     [1,10,2023,"Quinta Brunson wins a Golden Globe for a comedy she created, wrote and stars in.","art/dec.jpg",by("Quinta Brunson")]],
+    [[12,3,2015,"NBC's The Wiz Live! brings a landmark of Black theater to a new generation with an all-Black cast.","art27/dec.jpg",by("The Wiz Live!")],
+     [2,15,2024,"Zendaya and stylist Law Roach turn Mugler's archival 1995 robot suit into a global moment at the Dune: Part Two premiere.","art27/feb.jpg",by("Zendaya")],
+     [11,29,1982,"Michael Jackson releases Thriller, on its way to becoming the best-selling album of all time.","art/nov.jpg",by("Thriller")]]
   ];
   const root=document.querySelector(".def"),tabs=[...document.querySelectorAll(".def-l")];
   const stage=document.getElementById("defStage"),img=document.getElementById("defImg"),cap=document.getElementById("defCap");
@@ -1015,7 +1025,9 @@ if(document.getElementById("defStage")){
   const pad=n=>String(n).padStart(2,"0");
   let li=0,mi=0,timer=null,auto=false;
   const restartBar=()=>{const p=tabs[li].querySelector(".def-prog");p.style.animation="none";void p.offsetWidth;p.style.animation=""};
+  const whatH=document.getElementById("defWhatH"),what=document.getElementById("defWhat"),count=document.getElementById("defCount");
   const show=()=>{const e=LENS[li][mi];
+    count.textContent=(mi+1)+" / "+LENS[li].length;
     flipTo(MONTHS[e[0]-1].slice(0,3).toUpperCase()+pad(e[1])+e[2]);
     mom.classList.add("out");img.classList.add("out");
     setTimeout(()=>{when.textContent=MONTHS[e[0]-1]+" "+e[1]+", "+e[2]+": ";txt.textContent=e[3];mom.classList.remove("out");
@@ -1024,6 +1036,7 @@ if(document.getElementById("defStage")){
       else{img.onload=()=>img.classList.remove("out");img.src=e[4]}},reduce?0:300)};
   const pick=(i,focus)=>{li=i;mi=0;
     tabs.forEach((t,k)=>{t.setAttribute("aria-selected",String(k===i));t.tabIndex=k===i?0:-1});
+    whatH.textContent="What counts as "+WHAT[i][0];what.textContent=WHAT[i][1];
     stage.setAttribute("aria-labelledby",tabs[i].id);if(focus)tabs[i].focus();restartBar();show()};
   const stop=()=>{auto=false;root.classList.remove("auto");clearInterval(timer)};
   const play=()=>{if(reduce||auto)return;auto=true;root.classList.add("auto");restartBar();
