@@ -982,80 +982,57 @@ if(document.getElementById("tl")){
 })();
 
 /* ---- home: how we define history ----
-   Four lenses as tabs. Each lens flips through moments from the archive on a split-flap date,
-   beside one of Fritz von Eric's paintings. Plays on its own while in view, until someone touches it. */
+   Four lenses as tabs. Each shows a moment from the archive on a split-flap date, beside one of
+   Fritz von Eric's paintings. Plays on its own while in view, until someone touches it. */
 if(document.getElementById("defStage")){
-  const P="by Fritz von Eric";
+  const by=t=>t+", painted by Fritz von Eric";
+  /* [month, day, year, moment, painting, painting caption] */
   const LENS=[
-    {img:"art27/sep.jpg",cap:"Solange, painted "+P,m:[
-      [8,10,1920,"Mamie Smith records “Crazy Blues,” the first commercially successful blues recording by a Black singer.","art27/aug.jpg","Mamie Smith, painted "+P],
-      [9,30,2016,"Solange releases A Seat at the Table."],
-      [1,27,1961,"Leontyne Price makes her debut at the Metropolitan Opera, breaking barriers in classical music."],
-      [2,12,2018,"Kehinde Wiley and Amy Sherald unveil the official portraits of Barack and Michelle Obama."]]},
-    {img:"art27/nov.jpg",cap:"Olamide Olowe, painted "+P,m:[
-      [2,2,1897,"Alfred L. Cralle patents the ice cream scoop."],
-      [1,12,1959,"Berry Gordy Jr. founds Tamla Records with an $800 family loan, laying the foundation for Motown."],
-      [2,21,1961,"Otis Boykin patents an improved electrical resistor, later used in computers, TVs and radios."],
-      [4,6,1909,"Matthew Henson becomes one of the first people to reach the North Pole.","art/apr.jpg","Matthew Henson, painted "+P]]},
-    {img:"art27/jun.jpg",cap:"The Obama Presidential Center, painted "+P,m:[
-      [6,10,1972,"Soul Train airs its first national episode.","art/aug.jpg","Soul Train, painted "+P],
-      [6,17,2021,"Juneteenth becomes a U.S. federal holiday."],
-      [12,26,1966,"Dr. Maulana Karenga introduces Kwanzaa, a week-long celebration of African heritage."],
-      [7,21,2024,"Serena Page and Kordell Beckham become the first Black couple to win Love Island USA.","art/jul.jpg","Serena Page & Kordell Beckham, painted "+P]]},
-    {img:"art27/dec.jpg",cap:"The Wiz Live!, painted "+P,m:[
-      [12,3,2015,"NBC airs The Wiz Live! with an all-Black principal cast."],
-      [2,8,2004,"OutKast becomes the first rap group to win Album of the Year."],
-      [2,15,2024,"Zendaya and Law Roach turn Mugler's archival robot suit into a global moment at the Dune: Part Two premiere.","art27/feb.jpg","Zendaya, painted "+P],
-      [7,3,2019,"California signs the CROWN Act, the first law protecting Black hair.","art27/jul.jpg","The CROWN Act, painted "+P]]}
+    [[8,10,1920,"Mamie Smith records “Crazy Blues.”","art27/aug.jpg",by("Mamie Smith")],
+     [9,30,2016,"Solange releases A Seat at the Table.","art27/sep.jpg",by("Solange")]],
+    [[4,6,1909,"Matthew Henson reaches the North Pole.","art/apr.jpg",by("Matthew Henson")],
+     [2,15,2024,"Zendaya and Law Roach bring archival Mugler to the Dune: Part Two premiere.","art27/feb.jpg",by("Zendaya")]],
+    [[6,10,1972,"Soul Train airs its first national episode.","art/aug.jpg",by("Soul Train")],
+     [7,21,2024,"Serena Page and Kordell Beckham win Love Island USA.","art/jul.jpg",by("Serena Page & Kordell Beckham")]],
+    [[12,3,2015,"The Wiz Live! airs with an all-Black cast.","art27/dec.jpg",by("The Wiz Live!")],
+     [7,3,2019,"California signs the CROWN Act, protecting Black hair.","art27/jul.jpg",by("The CROWN Act")]]
   ];
   const root=document.querySelector(".def"),tabs=[...document.querySelectorAll(".def-l")];
   const stage=document.getElementById("defStage"),img=document.getElementById("defImg"),cap=document.getElementById("defCap");
-  const what=document.getElementById("defWhat"),board=document.getElementById("defBoard"),mom=document.getElementById("defMoment");
-  const txt=document.getElementById("defText"),when=document.getElementById("defWhen"),dots=document.getElementById("defDots");
+  const board=document.getElementById("defBoard"),mom=document.getElementById("defMoment");
+  const txt=document.getElementById("defText"),when=document.getElementById("defWhen");
   const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const T=7000;root.style.setProperty("--def-t",T+"ms");
+  const T=6000;root.style.setProperty("--def-t",T+"ms");
   /* board: MMM · DD · YYYY */
-  const groups=[3,2,4].map(n=>{const g=document.createElement("div");g.className="def-grp";
+  const cells=[3,2,4].flatMap(n=>{const g=document.createElement("div");g.className="def-grp";
     for(let i=0;i<n;i++){const c=document.createElement("div");c.className="def-fl";c.innerHTML="<span></span>";g.appendChild(c)}
     board.appendChild(g);return [...g.children]});
-  const cells=groups.flat();
   let run=0;
-  const flipTo=async str=>{const id=++run;
-    await Promise.all(cells.map(async(c,i)=>{const s=c.firstChild,n=reduce?1:5+i*2;
+  const flipTo=str=>{const id=++run;
+    cells.forEach(async(c,i)=>{const s=c.firstChild,n=reduce?1:4+i;
       for(let k=0;k<n;k++){if(id!==run)return;s.textContent=k===n-1?str[i]:CH[(Math.random()*CH.length)|0];
-        c.classList.remove("tick");void c.offsetWidth;c.classList.add("tick");await wait(40+k*4)}}))};
+        c.classList.remove("tick");void c.offsetWidth;c.classList.add("tick");await wait(45+k*4)}})};
   const pad=n=>String(n).padStart(2,"0");
   let li=0,mi=0,timer=null,auto=false;
-  const setImg=(src,c)=>{cap.textContent=c;if(img.getAttribute("src")===src){img.classList.add("on");return}
-    img.classList.add("out");img.classList.remove("on");
-    setTimeout(()=>{img.onload=()=>{img.classList.remove("out");requestAnimationFrame(()=>img.classList.add("on"))};img.src=src;img.alt=c},reduce?0:250)};
-  const showMoment=()=>{const L=LENS[li],e=L.m[mi];
+  const restartBar=()=>{const p=tabs[li].querySelector(".def-prog");p.style.animation="none";void p.offsetWidth;p.style.animation=""};
+  const show=()=>{const e=LENS[li][mi];
     flipTo(MONTHS[e[0]-1].slice(0,3).toUpperCase()+pad(e[1])+e[2]);
-    mom.classList.add("out");
-    setTimeout(()=>{when.textContent=MONTHS[e[0]-1]+" "+e[1]+", "+e[2]+": ";txt.textContent=e[3];mom.classList.remove("out")},reduce?0:250);
-    setImg(e[4]||L.img,e[5]||L.cap);
-    [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===mi))};
-  const showLens=(i,focus)=>{li=i;mi=0;
+    mom.classList.add("out");img.classList.add("out");
+    setTimeout(()=>{when.textContent=MONTHS[e[0]-1]+" "+e[1]+", "+e[2]+": ";txt.textContent=e[3];mom.classList.remove("out");
+      cap.textContent=e[5];img.alt=e[5];
+      if(img.getAttribute("src")===e[4])img.classList.remove("out");
+      else{img.onload=()=>img.classList.remove("out");img.src=e[4]}},reduce?0:300)};
+  const pick=(i,focus)=>{li=i;mi=0;
     tabs.forEach((t,k)=>{t.setAttribute("aria-selected",String(k===i));t.tabIndex=k===i?0:-1});
-    stage.setAttribute("aria-labelledby",tabs[i].id);what.textContent=tabs[i].dataset.what;
-    dots.innerHTML=LENS[i].m.map(()=>"<i></i>").join("");
-    if(focus)tabs[i].focus();
-    if(matchMedia("(max-width:1000px)").matches)tabs[i].scrollIntoView({block:"nearest",inline:"center",behavior:reduce?"auto":"smooth"});
-    /* restart the progress line */
-    const p=tabs[i].querySelector(".def-prog");p.style.animation="none";void p.offsetWidth;p.style.animation="";
-    showMoment()};
+    stage.setAttribute("aria-labelledby",tabs[i].id);if(focus)tabs[i].focus();restartBar();show()};
   const stop=()=>{auto=false;root.classList.remove("auto");clearInterval(timer)};
-  const play=()=>{if(reduce||auto)return;auto=true;root.classList.add("auto");
-    timer=setInterval(()=>{const L=LENS[li];
-      /* two moments per lens, then on to the next lens */
-      if(mi<1){mi++;showMoment();const p=tabs[li].querySelector(".def-prog");p.style.animation="none";void p.offsetWidth;p.style.animation=""}
-      else showLens((li+1)%LENS.length)},T)};
-  tabs.forEach((t,i)=>{t.onclick=()=>{stop();showLens(i)};
+  const play=()=>{if(reduce||auto)return;auto=true;root.classList.add("auto");restartBar();
+    timer=setInterval(()=>{if(mi<LENS[li].length-1){mi++;restartBar();show()}else pick((li+1)%LENS.length)},T)};
+  tabs.forEach((t,i)=>{t.onclick=()=>{stop();pick(i)};
     t.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
-      if(k){e.preventDefault();stop();showLens((i+k+tabs.length)%tabs.length,true)}})});
-  document.getElementById("defNext").onclick=()=>{stop();mi=(mi+1)%LENS[li].m.length;showMoment()};
-  stage.addEventListener("pointerdown",stop);
-  showLens(0);
-  if("IntersectionObserver" in window){let touched=false;["pointerdown","keydown"].forEach(ev=>root.addEventListener(ev,()=>touched=true));
+      if(k){e.preventDefault();stop();pick((i+k+tabs.length)%tabs.length,true)}})});
+  document.getElementById("defNext").onclick=()=>{stop();mi=(mi+1)%LENS[li].length;show()};
+  pick(0);
+  if("IntersectionObserver" in window){let touched=false;root.addEventListener("pointerdown",()=>touched=true);root.addEventListener("keydown",()=>touched=true);
     new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!touched)play();else if(!e.isIntersecting)stop()}),{threshold:.35}).observe(root)}
 }
