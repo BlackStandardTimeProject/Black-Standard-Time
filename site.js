@@ -1141,12 +1141,12 @@ if(document.getElementById("yt")){
   /* phones: a glimpse, not the whole list. The screen pins while a dozen years from across
      the archive roll past as you scroll, one moment each, then it lets go. */
   const m=document.getElementById("ytm");
-  const pickN=12,G=[];
-  for(let k=0;k<pickN;k++){
-    const y=years[Math.round(k*(years.length-1)/(pickN-1))];
-    const e=y.list.slice().sort((a,b)=>a[3].length-b[3].length)[0];   /* the shortest line reads best on a phone */
-    G.push(e);
-  }
+  /* hand-picked IYKYK moments from the 2027 calendar: [month, day, year, opening words] */
+  const PICKS=[[3,25,1843,"Explorer Jacob Dodson"],[2,2,1897,"Inventor Alfred L. Cralle"],[8,1,1966,"Marie Van Brittan Brown"],
+    [3,28,1987,"Don Cornelius"],[9,1,1999,"BlackPlanet"],[10,7,2008,"Season 1 of The Real Housewives"],[6,7,2013,"Kaytranada"],
+    [6,21,2014,"The wildly popular phrase"],[12,21,2020,"The satirical"],[6,21,2025,"Content creator Juhm"],[4,9,2026,"\"The 4 in the 5\""],
+    [6,22,2026,"Earthsignchels"]];
+  const G=PICKS.map(([mo,da,yr,w])=>M27.find(e=>e[0]===mo&&e[1]===da&&e[2]===yr&&e[3].replace(/^\W+/,"").startsWith(w.replace(/^\W+/,""))||e[0]===mo&&e[1]===da&&e[2]===yr&&e[3].includes(w))).filter(Boolean);
   m.style.setProperty("--n",G.length);
   m.innerHTML='<div class="ytg-pin"><div class="ytg-top"><span class="label" id="ytgCount"></span><span class="label">Keep scrolling</span></div>'+
     '<div class="ytg-yr" aria-hidden="true"><div class="ytg-reel" id="ytgReel"></div></div>'+
