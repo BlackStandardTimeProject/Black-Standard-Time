@@ -1213,6 +1213,13 @@ const QUOTES=[
   {q:"My goal is to make fine art accessible.",who:"Donye Taylor",src:"Home & Texture"},
   {q:"This calendar was a moment. What’s next is the world around it.",who:"Fritz von Eric",src:"Hypebae"}
 ];
+/* ---- customer reviews ----
+   Paste real reviews here (from DMs, emails, the review form below, the store) and they join the
+   slider above, credited as "2026 BST Customer". While this list is empty, nothing shows.
+   Example: {q:"The first thing I look at every morning."} */
+const REVIEWS=[
+];
+REVIEWS.forEach(r=>{if(r&&r.q&&r.q.trim())QUOTES.push({q:r.q.trim(),who:"2026 BST Customer",src:r.src||"Verified buyer"})});
 if(document.getElementById("qsTrack")){
   const t=document.getElementById("qsTrack"),cnt=document.getElementById("qsCount");let i=0,timer;
   QUOTES.forEach(q=>{const f=document.createElement("figure");f.className="qs-q";
@@ -1238,3 +1245,21 @@ if(document.getElementById("qsTrack")){
   nav.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
   addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
 })();
+
+/* ---- home: "tell us about it" review form, sent to the Formspree inbox ---- */
+if(document.getElementById("rvForm")){
+  const f=document.getElementById("rvForm"),msg=document.getElementById("rvMsg"),go=document.getElementById("rvGo");
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    const text=document.getElementById("rvText").value.trim(),email=document.getElementById("rvEmail").value.trim();
+    if(text.length<8){msg.textContent="Tell us a little more, even a sentence is perfect.";document.getElementById("rvText").focus();return}
+    go.disabled=true;go.textContent="Sending…";
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify({type:"BST customer review",review:text,email:email||"(not given)",_subject:"New BST review",ok_to_publish:document.getElementById("rvOk").checked?"yes":"no"})});
+      if(!r.ok)throw 0;
+      msg.textContent="Thank you. We read every one, and yours may show up here as a 2026 BST Customer.";f.reset();
+    }catch(_){msg.textContent="That didn't go through. Email it to hello@donyetaylor.com with the subject BST review."}
+    finally{go.disabled=false;go.textContent="Send"}
+  });
+}
