@@ -887,7 +887,7 @@ if(document.querySelector(".story")&&document.getElementById("tileBody")){
 }
 
 /* the six 2027 paintings shown in "A glimpse into 2027"; the other six stay for pre-order */
-const GLIMPSE27=["jan","feb","apr","jul","sep","dec"];
+const GLIMPSE27=["jan","feb","mar","apr","sep","dec"];
 /* ---- home: the paintings, full size, as a sideways gallery ---- */
 if(document.getElementById("gal")){
   const g=document.getElementById("gal");
