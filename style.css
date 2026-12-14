@@ -923,3 +923,4 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 }
 .def-lede p{margin:0}
 .def-lede p + p{margin-top:1em;color:var(--white)}
+#v2027{padding-top:clamp(40px,5vw,64px)}
