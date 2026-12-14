@@ -1135,21 +1135,41 @@ if(document.getElementById("yt")){
   addEventListener("resize",()=>{if(cur<0)return;const r=btns[cur].getBoundingClientRect(),pr=yt.getBoundingClientRect();
     panel.style.setProperty("--x",(r.left+r.width/2-pr.left)+"px")});
 
-  /* phones */
+  /* phones: a glimpse, not the whole list. The screen pins while a dozen years from across
+     the archive roll past as you scroll, one moment each, then it lets go. */
   const m=document.getElementById("ytm");
-  years.slice().reverse().forEach(y=>{
-    const li=document.createElement("li");li.className="ytm-y";
-    li.innerHTML='<p class="ytm-n"></p><ul></ul>';li.firstChild.textContent=y.y;
-    y.list.forEach(e=>{const x=document.createElement("li");x.innerHTML='<span class="label"></span><span></span>';
-      x.firstChild.textContent=fmtDate(e);x.lastChild.textContent=e[3];li.lastChild.appendChild(x)});
-    m.appendChild(li);
-  });
-  if("IntersectionObserver" in window&&!reduce){
-    m.classList.add("anim");
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{root:m,threshold:.15});
-    m.querySelectorAll(".ytm-y").forEach(li=>io.observe(li));
+  const pickN=12,G=[];
+  for(let k=0;k<pickN;k++){
+    const y=years[Math.round(k*(years.length-1)/(pickN-1))];
+    const e=y.list.slice().sort((a,b)=>a[3].length-b[3].length)[0];   /* the shortest line reads best on a phone */
+    G.push(e);
   }
-  m.addEventListener("scroll",()=>m.style.setProperty("--p",(m.scrollTop/(m.scrollHeight-m.clientHeight)||0).toFixed(4)),{passive:true});
+  m.style.setProperty("--n",G.length);
+  m.innerHTML='<div class="ytg-pin"><div class="ytg-top"><span class="label" id="ytgCount"></span><span class="label">Keep scrolling</span></div>'+
+    '<div class="ytg-yr" aria-hidden="true"><div class="ytg-reel" id="ytgReel"></div></div>'+
+    '<div class="ytg-txt" aria-live="polite"><p class="label" id="ytgDate"></p><p class="ytg-m" id="ytgM"></p></div>'+
+    '<div class="ytg-line"><i id="ytgFill"></i>'+G.map((e,k)=>'<b style="left:'+(k/(G.length-1)*100)+'%"></b>').join("")+'</div>'+
+    '<div class="ytg-ends"><span class="label">'+G[0][2]+'</span><span class="label">'+G[G.length-1][2]+'</span></div></div>';
+  const reel=document.getElementById("ytgReel");
+  G.forEach(e=>{const d=document.createElement("span");d.textContent=e[2];reel.appendChild(d)});
+  const cnt=document.getElementById("ytgCount"),dt=document.getElementById("ytgDate"),mt=document.getElementById("ytgM"),fill=document.getElementById("ytgFill"),txt=m.querySelector(".ytg-txt");
+  const dots=[...m.querySelectorAll(".ytg-line b")];
+  let gi=-1;
+  const set=k=>{if(k===gi)return;gi=k;const e=G[k];
+    reel.style.transform="translateY("+(-k*100/G.length)+"%)";
+    cnt.textContent=String(k+1).padStart(2,"0")+" / "+String(G.length).padStart(2,"0");
+    dots.forEach((d,x)=>d.classList.toggle("on",x<=k));
+    txt.classList.remove("in");void txt.offsetWidth;
+    dt.textContent=MONTHS[e[0]-1]+" "+e[1]+", "+e[2];mt.textContent=e[3];txt.classList.add("in")};
+  const tick=()=>{
+    if(!matchMedia("(max-width:760px)").matches)return;
+    const r=m.getBoundingClientRect(),run=m.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/Math.max(1,run)));
+    fill.style.width=(p*100)+"%";
+    set(Math.min(G.length-1,Math.floor(p*G.length*.999)));
+  };
+  let raf=0;addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+  addEventListener("resize",tick);set(0);tick();
 }
 
 /* ---- home: a glimpse into 2027, six paintings; the rest are for pre-order ---- */

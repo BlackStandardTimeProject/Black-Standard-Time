@@ -777,16 +777,24 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 @media (max-width:760px){
   .yt{display:none}
   .yt-head{margin-bottom:18px}
-  .ytm{--p:0;display:block;list-style:none;margin:0;padding:0 0 0 22px;height:72svh;overflow:auto;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-snap-type:y proximity;
-    background:linear-gradient(var(--white),var(--white)) 5px 0/1px calc(var(--p) * 100%) no-repeat,linear-gradient(var(--line),var(--line)) 5px 0/1px 100% no-repeat;background-attachment:local,local}
-  .ytm-y{position:relative;padding:22px 0 10px;scroll-snap-align:start}
-  .ytm-y::before{content:"";position:absolute;left:-21px;top:34px;width:9px;height:9px;border-radius:50%;background:var(--black);border:1px solid var(--white)}
-  .ytm-n{position:sticky;top:0;margin:0 0 6px;background:var(--black);padding:6px 0;font:500 44px/.9 var(--grot);letter-spacing:-.04em;z-index:1}
-  .ytm-y ul{list-style:none;margin:0;padding:0}
-  .ytm-y ul li{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
-  .ytm.anim .ytm-y{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.1,1)}
-  .ytm.anim .ytm-y.in{opacity:1;transform:none}
-  .ytm.anim .ytm-y.in::before{background:var(--white)}
+  /* the glimpse: a tall track with a pinned screen inside; years roll as you scroll */
+  .ytm{display:block;position:relative;height:calc(var(--n,12) * 48svh + 100svh);margin:0;padding:0}
+  .ytg-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto auto auto;gap:18px;padding:24px 0 28px;overflow:hidden}
+  .ytg-top{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+  .ytg-top .label{margin:0;font-variant-numeric:tabular-nums}
+  .ytg-yr{align-self:center;height:calc(min(36vw,150px) * .9);overflow:hidden}
+  .ytg-reel{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.2,.8,.1,1)}
+  .ytg-reel span{display:block;height:calc(min(36vw,150px) * .9);font:500 min(36vw,150px)/.9 var(--grot);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+  .ytg-txt{min-height:9.5em}
+  .ytg-txt .label{margin:0 0 10px}
+  .ytg-m{margin:0;font:500 22px/1.25 var(--grot);letter-spacing:-.01em;text-wrap:balance}
+  .ytg-txt.in{animation:yt-in .55s cubic-bezier(.2,.7,.1,1) both}
+  .ytg-line{position:relative;height:1px;background:var(--line);margin:8px 5px 0}
+  .ytg-line i{position:absolute;left:0;top:0;height:1px;background:var(--white);width:0}
+  .ytg-line b{position:absolute;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--black);border:1px solid var(--grey);transition:background .3s,border-color .3s}
+  .ytg-line b.on{background:var(--white);border-color:var(--white)}
+  .ytg-ends{display:flex;justify-content:space-between}
+  .ytg-ends .label{margin:0}
 }
 
 /* what sets the standard: joy last, icons, colour from the painting, clearer hierarchy */
@@ -834,7 +842,7 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .gl-dlg .ship-note{color:#55555A}
 .gl-x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--black);font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 @media (max-width:760px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-side{justify-items:start}.gl-side .ship-note{text-align:left}.gl-more .btn{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.gl.swap .gl-item,.yt-panel.in .yt-ph,.yt-panel.in .yt-ul li{animation:none}}
+@media (prefers-reduced-motion:reduce){.ytg-reel{transition:none}.ytg-txt.in{animation:none}.gl.swap .gl-item,.yt-panel.in .yt-ph,.yt-panel.in .yt-ul li{animation:none}}
 
 /* press: screenshots on top, quotes underneath */
 .press-card{min-height:0;justify-content:flex-start}
