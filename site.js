@@ -680,7 +680,9 @@ if(document.getElementById("bdForm")){
     const my=++drawing;
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     const {m,d,e,exact}=state,is27=e&&M27.includes(e);
-    const art=await loadImg(is27?"art27/"+K27[m-1]+".jpg":"art/"+ART[m-1].k+".jpg");
+    /* the birthday card uses Grace Wales Bonner (October) for December 2027 moments instead of The Wiz Live! */
+    const k27=m===12?"oct":K27[m-1];
+    const art=await loadImg(is27?"art27/"+k27+".jpg":"art/"+ART[m-1].k+".jpg");
     if(my!==drawing)return;
     const ctx=cv.getContext("2d"),W=1080,H=1920,P=84;
     ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
@@ -887,7 +889,7 @@ if(document.querySelector(".story")&&document.getElementById("tileBody")){
 }
 
 /* the six 2027 paintings shown in "A glimpse into 2027"; the other six stay for pre-order */
-const GLIMPSE27=["jan","feb","mar","jun","sep","oct"];
+const GLIMPSE27=["jan","feb","mar","jun","sep","dec"];
 /* ---- home: the paintings, full size, as a sideways gallery ---- */
 if(document.getElementById("gal")){
   const g=document.getElementById("gal");
