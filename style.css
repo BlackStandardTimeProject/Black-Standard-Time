@@ -965,3 +965,13 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .bd-fmt{margin:10px 0 4px}
 .bd-fmt button{white-space:nowrap}
 #bdCard{transition:aspect-ratio .3s}
+
+/* save my card: story or post */
+.bd-dlg{max-width:620px}
+.bd-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end;margin-top:8px}
+.bd-opt{display:grid;gap:8px;justify-items:start;background:none;border:0;padding:0;cursor:pointer;color:var(--black);text-align:left}
+.bd-opt canvas{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 0 0 1px #D4D4D8;transition:transform .25s,box-shadow .25s}
+.bd-opt:hover canvas,.bd-opt:focus-visible canvas{transform:translateY(-4px);box-shadow:0 0 0 2px var(--black)}
+.bd-opt b{font:500 20px/1 var(--grot);text-transform:uppercase;letter-spacing:-.01em}
+.bd-opt .label{color:#55555A;margin:0}
+#bdPv_story{aspect-ratio:9/16}#bdPv_post{aspect-ratio:4/5}

@@ -50,10 +50,8 @@
       </div>
       <div class="bd-share">
         <p class="bd-step label">Post it</p>
-        <div class="yrs bd-fmt" id="bdFmt" role="group" aria-label="Card size"><button type="button" data-f="story" aria-pressed="true">Story · 9:16</button><button type="button" data-f="post" aria-pressed="false">Post · 4:5</button></div>
-        <p class="bd-how">Save your card, post it to your story or feed and tag <b>@onblackstandardtime</b>.</p>
+        <p class="bd-how">Save your card for your story or your feed, then tag <b>@onblackstandardtime</b>.</p>
         <div class="bd-btns">
-          <button class="btn primary" type="button" id="bdShare" hidden>Share</button>
           <button class="btn primary" type="button" id="bdSave">Save my card</button>
         </div>
       </div>
@@ -62,6 +60,15 @@
       <canvas id="bdCard" width="1080" height="1920" aria-label="Your Black Standard Time story card"></canvas>
     </div>
   </div>
+  <dialog class="gl-dlg bd-dlg" id="bdDlg" aria-labelledby="bdDlgH">
+    <button type="button" class="gl-x" id="bdDlgX" aria-label="Close">Close ✕</button>
+    <p class="label">Save my card</p>
+    <h2 id="bdDlgH" class="gl-dlg-h">Story or post?</h2>
+    <div class="bd-opts">
+      <button type="button" class="bd-opt" data-f="story"><canvas id="bdPv_story" width="1080" height="1920" aria-hidden="true"></canvas><b>Story</b><span class="label">9:16</span></button>
+      <button type="button" class="bd-opt" data-f="post"><canvas id="bdPv_post" width="1080" height="1350" aria-hidden="true"></canvas><b>Post</b><span class="label">4:5</span></button>
+    </div>
+  </dialog>
 </section>
 </main>
 

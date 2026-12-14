@@ -668,7 +668,6 @@ if(document.getElementById("bdForm")){
     dSel.innerHTML='<option value="">Day</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");if(v&&+v<=n)dSel.value=v};
   days();mSel.addEventListener("change",days);
   const cv=document.getElementById("bdCard"),res=document.getElementById("bdRes"),picks=document.getElementById("bdPicks");
-  const shareBtn=document.getElementById("bdShare");
   const K27=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
   let state={m:0,d:0,e:null,exact:true},blob=null,drawing=0;
   const imgCache={};
@@ -683,17 +682,20 @@ if(document.getElementById("bdForm")){
     ctx.textAlign="right";ctx.fillText("BLACKSTANDARDTIME.COM",W-P,H-86);ctx.textAlign="left";
     ctx.globalAlpha=.28;ctx.font=`500 20px ${F}`;ctx.fillText("ART: FRITZ VON ERIC",P,H-48);
     ctx.globalAlpha=1;ctx.letterSpacing="0px"};
-  let fmt="story";
   async function draw(){
     const my=++drawing;
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     const {m,d,e,exact}=state,is27=e&&M27.includes(e);
     const art=await loadImg(is27?"art27/"+K27[m-1]+".jpg":"art/"+ART[m-1].k+".jpg");
     if(my!==drawing)return;
-    const post=fmt==="post",W=1080,H=post?1350:1920;
-    if(cv.height!==H){cv.width=W;cv.height=H}
-    cv.style.aspectRatio=post?"4/5":"9/16";
-    const ctx=cv.getContext("2d");
+    paint(cv,"story",art);
+  }
+  /* paints the card onto canvas c, as a 9:16 story or a 4:5 post */
+  function paint(c,f,art){
+    const {m,d,e,exact}=state;
+    const post=f==="post",W=1080,H=post?1350:1920;
+    if(c.height!==H){c.width=W;c.height=H}
+        const ctx=c.getContext("2d");
     ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.textBaseline="alphabetic";
     const pre=e&&!exact?`Closest moment, ${MONTHS[e[0]-1]} ${e[1]}: `:"";
     const body=e?pre+e[3]:"Pick your birthday to find your moment.";
@@ -740,10 +742,6 @@ if(document.getElementById("bdForm")){
       lines.forEach((l,i)=>ctx.fillText(l,P,y+60+i*50));
       foot(ctx,W,H,P);
     }
-    blob=await new Promise(r=>cv.toBlob(b=>r(b),"image/png"));
-    try{shareBtn.hidden=!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],"bst.png",{type:"image/png"})]}))}catch(_){shareBtn.hidden=true}
-    /* one main button: Share when the phone can share, otherwise Save */
-    {const sv=document.getElementById("bdSave");sv.classList.toggle("primary",shareBtn.hidden);sv.classList.toggle("ghost",!shareBtn.hidden)}
   }
   function show(m,d){
     const r=momentsFor(m,d);
@@ -765,16 +763,23 @@ if(document.getElementById("bdForm")){
   try{mSel.value="10";days();dSel.value="21"}catch(_){}
   (()=>{const r=momentsFor(state.m,state.d);state.e=r.list.find(e=>/Wales Bonner/.test(e[3]))||r.list[0];state.exact=r.exact})();
   draw();
-  const fname=()=>`black-standard-time-${MONTHS[state.m-1].toLowerCase()}-${state.d}-${fmt}.png`;
-  document.querySelectorAll("#bdFmt button").forEach(b=>b.onclick=()=>{fmt=b.dataset.f;
-    document.querySelectorAll("#bdFmt button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
-  document.getElementById("bdSave").addEventListener("click",()=>{
-    if(!blob)return;const u=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  const fname=f=>`black-standard-time-${MONTHS[state.m-1].toLowerCase()}-${state.d}-${f}.png`;
+  /* Save my card: a pop-up asks story (9:16) or post (4:5), each shown as a small preview */
+  const dlg=document.getElementById("bdDlg"),blobs={};
+  const canShare=b=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([b],"bst.png",{type:"image/png"})]}))}catch(_){return false}};
+  document.getElementById("bdSave").addEventListener("click",async()=>{
+    const art=await loadImg(state.e&&M27.includes(state.e)?"art27/"+K27[state.m-1]+".jpg":"art/"+ART[state.m-1].k+".jpg");
+    for(const f of ["story","post"]){const c=document.getElementById("bdPv_"+f);paint(c,f,art);blobs[f]=await new Promise(r=>c.toBlob(r,"image/png"))}
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
   });
-  shareBtn.addEventListener("click",async()=>{
-    try{await navigator.share({files:[new File([blob],fname(),{type:"image/png"})],title:"My day in Black history",text:"@onblackstandardtime blackstandardtime.com"})}catch(_){}
-  });
+  dlg.querySelectorAll("[data-f]").forEach(btn=>btn.addEventListener("click",async()=>{
+    const f=btn.dataset.f,b=blobs[f];if(!b)return;
+    if(canShare(b)){try{await navigator.share({files:[new File([b],fname(f),{type:"image/png"})],title:"My day in Black history",text:"@onblackstandardtime blackstandardtime.com"});dlg.close();return}catch(_){}}
+    const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname(f);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    dlg.close();
+  }));
+  document.getElementById("bdDlgX").onclick=()=>dlg.close();
+  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 })();
 }
 
