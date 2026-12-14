@@ -680,9 +680,7 @@ if(document.getElementById("bdForm")){
     const my=++drawing;
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     const {m,d,e,exact}=state,is27=e&&M27.includes(e);
-    /* the birthday card uses Grace Wales Bonner (October) for December 2027 moments instead of The Wiz Live! */
-    const k27=m===12?"oct":K27[m-1];
-    const art=await loadImg(is27?"art27/"+k27+".jpg":"art/"+ART[m-1].k+".jpg");
+    const art=await loadImg(is27?"art27/"+K27[m-1]+".jpg":"art/"+ART[m-1].k+".jpg");
     if(my!==drawing)return;
     const ctx=cv.getContext("2d"),W=1080,H=1920,P=84;
     ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
@@ -729,9 +727,10 @@ if(document.getElementById("bdForm")){
   document.getElementById("bdForm").addEventListener("submit",ev=>{ev.preventDefault();
     const m=+mSel.value,d=+dSel.value;if(!m||!d){(m?dSel:mSel).focus();return}show(m,d)});
   document.getElementById("bdRandom").onclick=()=>{const e=ARCHIVE[(Math.random()*ARCHIVE.length)|0];mSel.value=e[0];days();dSel.value=e[1];show(e[0],e[1])};
-  /* start with today so the card is never empty */
-  const now=new Date();state={m:now.getMonth()+1,d:now.getDate(),e:null,exact:true};
-  (()=>{const r=momentsFor(state.m,state.d);state.e=r.list[0];state.exact=r.exact})();
+  /* the card opens on Grace Wales Bonner's day: October 21, 2025, when Hermès named her creative director of menswear */
+  state={m:10,d:21,e:null,exact:true};
+  try{mSel.value="10";days();dSel.value="21"}catch(_){}
+  (()=>{const r=momentsFor(state.m,state.d);state.e=r.list.find(e=>/Wales Bonner/.test(e[3]))||r.list[0];state.exact=r.exact})();
   draw();
   const fname=()=>`black-standard-time-${MONTHS[state.m-1].toLowerCase()}-${state.d}.png`;
   document.getElementById("bdSave").addEventListener("click",()=>{
