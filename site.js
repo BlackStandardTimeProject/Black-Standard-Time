@@ -886,6 +886,8 @@ if(document.querySelector(".story")&&document.getElementById("tileBody")){
   };
 }
 
+/* the six 2027 paintings shown in "A glimpse into 2027"; the other six stay for pre-order */
+const GLIMPSE27=["jan","feb","apr","jul","sep","dec"];
 /* ---- home: the paintings, full size, as a sideways gallery ---- */
 if(document.getElementById("gal")){
   const g=document.getElementById("gal");
@@ -907,8 +909,8 @@ if(document.getElementById("gal")){
     ["nov","","Olamide Olowe","Olamide Olowe becomes the youngest Black woman to raise $10 million for her skincare brand, Topicals."],
     ["dec","December 3, 2015","The Wiz Live!","NBC's The Wiz Live! brings a landmark of Black theater to a new generation with an all-Black cast."]
   ];
-  /* January, July and December hang in the calendar section below, so they are left out here */
-  const items=ART27.filter(([k])=>!["jan","jul","dec"].includes(k)).map(([k,when,title,note])=>({src:"art27/"+k+".jpg",when:when?when+" \u00b7 2027 Archive":"2027 Archive",title,note}))
+  /* the six in "A glimpse into 2027" below are left out here */
+  const items=ART27.filter(([k])=>!GLIMPSE27.includes(k)).map(([k,when,title,note])=>({src:"art27/"+k+".jpg",when:when?when+" \u00b7 2027 Archive":"2027 Archive",title,note}))
     ;
   items.forEach((it,i)=>{
     const f=document.createElement("figure");f.className="gal-item";
@@ -922,39 +924,57 @@ if(document.getElementById("gal")){
   g.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
 }
 
-/* ---- home: the scale of the archive, decade by decade ---- */
-if(document.getElementById("tl")){
-  const seen=new Set(),all=[];
-  ARCHIVE.forEach(e=>{const k=e[0]+"-"+e[1]+"-"+e[2];if(!seen.has(k)){seen.add(k);all.push(e)}});
-  all.sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1]);
+/* the archive, de-duplicated and oldest first (used by the timeline and the archive page) */
+const ALL=(()=>{const seen=new Set(),out=[];
+  ARCHIVE.forEach(e=>{const k=e[0]+"-"+e[1]+"-"+e[2];if(!seen.has(k)){seen.add(k);out.push(e)}});
+  return out.sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1])})();
+const fmtDate=e=>MONTHS[e[0]-1].slice(0,3)+" "+e[1];
+
+/* ---- archive page: the scale, decade by decade, and every date ---- */
+if(document.getElementById("arcList")){
+  const all=ALL,list=document.getElementById("arcList");
   document.getElementById("nMoments").textContent=all.length;
   document.getElementById("nYears").textContent=(new Date().getFullYear()-all[0][2]);
-  const decs={};all.forEach(e=>{const d=Math.floor(e[2]/10)*10;(decs[d]=decs[d]||[]).push(e)});
-  const k0=Math.floor(all[0][2]/10)*10,k1=Math.floor(all[all.length-1][2]/10)*10,keys=[];
+  const decOf=e=>Math.floor(e[2]/10)*10;
+  const decs={};all.forEach(e=>{(decs[decOf(e)]=decs[decOf(e)]||[]).push(e)});
+  const k0=decOf(all[0]),k1=decOf(all[all.length-1]),keys=[];
   for(let d=k0;d<=k1;d+=10){keys.push(d);decs[d]=decs[d]||[]}
   const max=Math.max(...keys.map(k=>decs[k].length));
-  const hint=document.querySelector(".scale-hint");if(hint)hint.textContent="From "+all[0][2]+" to now. Tap a decade to open it.";
-  const tl=document.getElementById("tl"),open=document.getElementById("tlOpen");
-  const show=(d,btn)=>{
-    tl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
-    open.innerHTML='<div class="tl-h"><b></b><span class="label"></span></div><ul class="tl-list"></ul>';
-    open.querySelector("b").textContent=d+"s";open.querySelector(".label").textContent=decs[d].length+(decs[d].length===1?" moment":" moments");
-    const ul=open.querySelector("ul");
-    decs[d].slice().reverse().forEach(e=>{const li=document.createElement("li");li.innerHTML='<span class="y"></span><span></span>';
-      li.firstChild.textContent=MONTHS[e[0]-1].slice(0,3)+" "+e[1]+", "+e[2];li.lastChild.textContent=e[3];ul.appendChild(li)});
-  };
+  const hint=document.querySelector(".scale-hint");if(hint)hint.textContent="From "+all[0][2]+" to now. Tap a decade to jump to it.";
+  const tl=document.getElementById("tl");
   keys.forEach(d=>{
-    const b=document.createElement("button");b.type="button";b.className="tl-d";b.setAttribute("role","tab");
+    const b=document.createElement("button");b.type="button";b.className="tl-d";b.setAttribute("role","listitem");
     b.setAttribute("aria-label",d+"s, "+decs[d].length+" moments");
     b.innerHTML='<span class="tl-bar"></span><span class="tl-y"></span>';
     b.querySelector(".tl-bar").style.height=(decs[d].length?Math.max(4,Math.round(decs[d].length/max*100)):1)+"%";
     if(!decs[d].length){b.disabled=true;b.classList.add("empty")}
     b.querySelector(".tl-y").textContent=(d%50===0||d===keys[0]||d===keys[keys.length-1])?String(d):"";
-    b.onclick=()=>show(d,b);tl.appendChild(b);
+    b.onclick=()=>{const t=document.getElementById("d"+d);if(t)t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+    tl.appendChild(b);
   });
-  const last=tl.lastElementChild;show(keys[keys.length-1],last);
+  const in27=new Set(M27.map(e=>e.join("|"))),in26=new Set(M.map(e=>e.join("|")));
+  let ed="all",q="";
+  const render=()=>{
+    const ql=q.toLowerCase();
+    const rows=all.filter(e=>(ed==="all"||(ed==="2027"?in27:in26).has(e.join("|")))&&(!ql||(e[3]+" "+e[2]+" "+MONTHS[e[0]-1]).toLowerCase().includes(ql)));
+    list.innerHTML="";
+    let dec=null,yr=null,ul=null;
+    rows.forEach(e=>{
+      const d=decOf(e);
+      if(d!==dec){dec=d;const h=document.createElement("h2");h.className="arc-dec";h.id="d"+d;h.textContent=d+"s";list.appendChild(h);yr=null}
+      if(e[2]!==yr){yr=e[2];const g=document.createElement("div");g.className="arc-yr";
+        g.innerHTML='<p class="arc-y"></p><ul></ul>';g.firstChild.textContent=yr;list.appendChild(g);ul=g.lastChild}
+      const li=document.createElement("li");li.innerHTML='<span class="label"></span><span></span>';
+      li.firstChild.textContent=fmtDate(e);li.lastChild.textContent=e[3];ul.appendChild(li);
+    });
+    document.getElementById("arcCount").textContent=rows.length+(rows.length===1?" moment":" moments");
+    if(!rows.length)list.innerHTML='<p class="dim">Nothing matches that yet. <a href="submit.html">Submit a moment</a>.</p>';
+  };
+  document.querySelectorAll("#arcEd button").forEach(b=>b.onclick=()=>{ed=b.dataset.e;
+    document.querySelectorAll("#arcEd button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
+  let qt;document.getElementById("arcQ").addEventListener("input",ev=>{clearTimeout(qt);qt=setTimeout(()=>{q=ev.target.value.trim();render()},120)});
+  render();
 }
-
 
 /* ---- stronger artwork protection (Dec 2026) ----
    - copy, cut and "save page" / "print" shortcuts are blocked while art is on screen
@@ -986,26 +1006,26 @@ if(document.getElementById("tl")){
    Fritz von Eric's paintings. Plays on its own while in view, until someone touches it. */
 if(document.getElementById("defStage")){
   const by=t=>t+", painted by Fritz von Eric";
-  /* [month, day, year, moment, painting, painting caption] */
   const WHAT=[
-    ["Art","The work that made the world look twice. A painting, a record, a cover, a runway, a performance: anything Black creativity put into the world that changed what people thought was beautiful, possible or worth paying attention to."],
-    ["Innovation","The first time it was done. A patent, a company, a discovery, a seat at a table that didn’t exist before. We count doors that opened and stayed open for whoever came next."],
-    ["Joy","The days worth celebrating. Births, founding days, wins, firsts and the parties that followed. If remembering it makes you proud, it belongs here."],
-    ["Culture","How we look, sound and talk, and how everyone else ended up copying it. The album, the premiere, the outfit, the slang, the dance that went everywhere."]
+    ["Art","A painting, a record, a cover, a runway, a performance: anything Black creativity put into the world that changed what people thought was beautiful, possible or worth paying attention to."],
+    ["Innovation","A patent, a company, a discovery, a seat at a table that didn’t exist before. We count doors that opened and stayed open for whoever came next."],
+    ["Culture","The album, the premiere, the outfit, the slang, the dance that went everywhere, and how everyone else ended up copying it."],
+    ["Joy","Births, founding days, wins, firsts and the parties that followed. If remembering it makes you proud, it belongs here."]
   ];
+  /* [month, day, year, moment, painting, caption, colour picked from the painting] */
   const LENS=[
-    [[8,10,1920,"Mamie Smith records “Crazy Blues,” the first commercially successful blues recording by a Black singer.","art27/aug.jpg",by("Mamie Smith")],
-     [9,30,2016,"Solange releases A Seat at the Table, and “Cranes in the Sky” with it.","art27/sep.jpg",by("Solange")],
-     [2,26,2017,"Moonlight wins Best Picture, the first all-Black-cast LGBTQ film to take the Academy's highest honor.","art/feb.jpg",by("Moonlight")]],
-    [[4,6,1909,"Matthew Henson becomes one of the first people to reach the North Pole.","art/apr.jpg",by("Matthew Henson")],
-     [1,1,2024,"Donye Taylor launches Nuclei, a home goods brand that sells philosophies as products.","art/jan.jpg",by("Donye Taylor")],
-     [3,26,2018,"Virgil Abloh is named artistic director of Louis Vuitton menswear, the first person of African descent to lead design at the house.","art/jun.jpg",by("Virgil Abloh")]],
-    [[6,10,1972,"Soul Train airs its first national episode, and Black joy goes coast to coast every Saturday.","art/aug.jpg",by("Soul Train")],
-     [7,21,2024,"Serena Page and Kordell Beckham become the first Black couple to win Love Island USA.","art/jul.jpg",by("Serena Page & Kordell Beckham")],
-     [1,10,2023,"Quinta Brunson wins a Golden Globe for a comedy she created, wrote and stars in.","art/dec.jpg",by("Quinta Brunson")]],
-    [[12,3,2015,"NBC's The Wiz Live! brings a landmark of Black theater to a new generation with an all-Black cast.","art27/dec.jpg",by("The Wiz Live!")],
-     [2,15,2024,"Zendaya and stylist Law Roach turn Mugler's archival 1995 robot suit into a global moment at the Dune: Part Two premiere.","art27/feb.jpg",by("Zendaya")],
-     [11,29,1982,"Michael Jackson releases Thriller, on its way to becoming the best-selling album of all time.","art/nov.jpg",by("Thriller")]]
+    [[8,10,1920,"Mamie Smith records “Crazy Blues,” the first commercially successful blues recording by a Black singer.","art27/aug.jpg",by("Mamie Smith"),"#E0463C"],
+     [9,30,2016,"Solange releases A Seat at the Table, and “Cranes in the Sky” with it.","art27/sep.jpg",by("Solange"),"#E37A98"],
+     [2,26,2017,"Moonlight wins Best Picture, the first all-Black-cast LGBTQ film to take the Academy's highest honor.","art/feb.jpg",by("Moonlight"),"#5B80CC"]],
+    [[4,6,1909,"Matthew Henson becomes one of the first people to reach the North Pole.","art/apr.jpg",by("Matthew Henson"),"#82A3C4"],
+     [1,1,2024,"Donye Taylor launches Nuclei, a home goods brand that sells philosophies as products.","art/jan.jpg",by("Donye Taylor"),"#8FB8F0"],
+     [3,26,2018,"Virgil Abloh is named artistic director of Louis Vuitton menswear, the first person of African descent to lead design at the house.","art/jun.jpg",by("Virgil Abloh"),"#6F8CC6"]],
+    [[12,3,2015,"NBC's The Wiz Live! brings a landmark of Black theater to a new generation with an all-Black cast.","art27/dec.jpg",by("The Wiz Live!"),"#3BA36E"],
+     [2,15,2024,"Zendaya and stylist Law Roach turn Mugler's archival 1995 robot suit into a global moment at the Dune: Part Two premiere.","art27/feb.jpg",by("Zendaya"),"#D8423C"],
+     [11,29,1982,"Michael Jackson releases Thriller, on its way to becoming the best-selling album of all time.","art/nov.jpg",by("Thriller"),"#6D7FD6"]],
+    [[6,10,1972,"Soul Train airs its first national episode, and Black joy goes coast to coast every Saturday.","art/aug.jpg",by("Soul Train"),"#E69736"],
+     [7,21,2024,"Serena Page and Kordell Beckham become the first Black couple to win Love Island USA.","art/jul.jpg",by("Serena Page & Kordell Beckham"),"#F19BDD"],
+     [1,10,2023,"Quinta Brunson wins a Golden Globe for a comedy she created, wrote and stars in.","art/dec.jpg",by("Quinta Brunson"),"#E6B87B"]]
   ];
   const root=document.querySelector(".def"),tabs=[...document.querySelectorAll(".def-l")];
   const stage=document.getElementById("defStage"),img=document.getElementById("defImg"),cap=document.getElementById("defCap");
@@ -1025,9 +1045,10 @@ if(document.getElementById("defStage")){
   const pad=n=>String(n).padStart(2,"0");
   let li=0,mi=0,timer=null,auto=false;
   const restartBar=()=>{const p=tabs[li].querySelector(".def-prog");p.style.animation="none";void p.offsetWidth;p.style.animation=""};
-  const whatH=document.getElementById("defWhatH"),what=document.getElementById("defWhat"),count=document.getElementById("defCount");
+  const what=document.getElementById("defWhat"),count=document.getElementById("defCount");
   const show=()=>{const e=LENS[li][mi];
     count.textContent=(mi+1)+" / "+LENS[li].length;
+    root.style.setProperty("--def-c",e[6]);
     flipTo(MONTHS[e[0]-1].slice(0,3).toUpperCase()+pad(e[1])+e[2]);
     mom.classList.add("out");img.classList.add("out");
     setTimeout(()=>{when.textContent=MONTHS[e[0]-1]+" "+e[1]+", "+e[2]+": ";txt.textContent=e[3];mom.classList.remove("out");
@@ -1036,7 +1057,7 @@ if(document.getElementById("defStage")){
       else{img.onload=()=>img.classList.remove("out");img.src=e[4]}},reduce?0:300)};
   const pick=(i,focus)=>{li=i;mi=0;
     tabs.forEach((t,k)=>{t.setAttribute("aria-selected",String(k===i));t.tabIndex=k===i?0:-1});
-    whatH.textContent="Standard 0"+(i+1)+" \u00b7 "+WHAT[i][0];what.textContent=WHAT[i][1];
+    what.textContent=WHAT[i][1];
     stage.setAttribute("aria-labelledby",tabs[i].id);if(focus)tabs[i].focus();restartBar();show()};
   const stop=()=>{auto=false;root.classList.remove("auto");clearInterval(timer)};
   const play=()=>{if(reduce||auto)return;auto=true;root.classList.add("auto");restartBar();
@@ -1049,3 +1070,151 @@ if(document.getElementById("defStage")){
   if("IntersectionObserver" in window){let touched=false;root.addEventListener("pointerdown",()=>touched=true);root.addEventListener("keydown",()=>touched=true);
     new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!touched)play();else if(!e.isIntersecting)stop()}),{threshold:.35}).observe(root)}
 }
+
+/* =========================================================
+   Dec 14 2026 edits
+   ========================================================= */
+
+/* ---- phones: the wordmark fills the width of the screen ---- */
+(function(){
+  const h=document.querySelector(".ha-mark");if(!h)return;
+  const mq=matchMedia("(max-width:720px)");
+  const fit=()=>{
+    if(!mq.matches){h.style.fontSize="";return}
+    const probe=document.createElement("span");
+    probe.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;font-size:100px";
+    h.appendChild(probe);
+    let w=0;h.querySelectorAll(".rise").forEach(r=>{probe.textContent=r.textContent.trim();
+      const pad=r.classList.contains("i")?90*.9:0;w=Math.max(w,probe.getBoundingClientRect().width+pad)});
+    probe.remove();
+    const avail=h.clientWidth;
+    if(w&&avail)h.style.fontSize=Math.floor(100*avail/w*0.995)+"px";
+  };
+  fit();addEventListener("resize",fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+
+/* ---- home: the archive as a timeline ----
+   Desktop: every year is a mark on one line. Hover (or focus) a year and it opens to show its dates.
+   Phones: the same years as a vertical list that animates in as you scroll. */
+if(document.getElementById("yt")){
+  const years=[];ALL.forEach(e=>{const l=years[years.length-1];if(l&&l.y===e[2])l.list.push(e);else years.push({y:e[2],list:[e]})});
+  const track=document.getElementById("ytTrack"),panel=document.getElementById("ytPanel"),yt=document.getElementById("yt");
+  const hint=document.getElementById("ytHint");if(hint)hint.textContent="From "+years[0].y+" to now. "+(matchMedia("(max-width:760px)").matches?"Scroll through the years.":"Hover a year to open it.");
+  const max=Math.max(...years.map(y=>y.list.length));
+  const marks=new Set([years[0].y,years[years.length-1].y]);
+  /* a handful of evenly spaced labels so the line reads as time */
+  const every=Math.ceil(years.length/8);years.forEach((y,i)=>{if(i%every===0&&i<years.length-every/2)marks.add(y.y)});
+  const btns=years.map((y,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="yt-y";b.setAttribute("role","listitem");
+    b.setAttribute("aria-label",y.y+", "+y.list.length+(y.list.length===1?" moment":" moments"));
+    b.style.setProperty("--h",(18+Math.round(Math.sqrt(y.list.length/max)*82))+"%");
+    b.innerHTML='<span class="yt-bar"></span><span class="yt-lab"></span>';
+    b.querySelector(".yt-lab").textContent=y.y;if(marks.has(y.y))b.classList.add("mark");
+    b.addEventListener("mouseenter",()=>open(i));b.addEventListener("focus",()=>open(i));b.addEventListener("click",()=>open(i));
+    track.appendChild(b);return b;
+  });
+  let cur=-1;
+  function open(i){
+    if(i===cur)return;cur=i;const y=years[i];
+    btns.forEach((b,k)=>{const d=Math.abs(k-i);b.classList.toggle("on",d===0);b.classList.toggle("near",d===1);b.classList.toggle("near2",d===2)});
+    panel.innerHTML='<div class="yt-ph"><b></b><span class="label"></span></div><ul class="yt-ul"></ul>';
+    panel.querySelector("b").textContent=y.y;
+    panel.querySelector(".label").textContent=y.list.length+(y.list.length===1?" moment":" moments");
+    const ul=panel.querySelector("ul");
+    y.list.forEach((e,k)=>{const li=document.createElement("li");li.style.setProperty("--k",Math.min(k,12));
+      li.innerHTML='<span class="label"></span><span></span>';li.firstChild.textContent=fmtDate(e);li.lastChild.textContent=e[3];ul.appendChild(li)});
+    ul.classList.toggle("cols",y.list.length>4);
+    /* the caret points at the year */
+    const r=btns[i].getBoundingClientRect(),pr=yt.getBoundingClientRect();
+    panel.style.setProperty("--x",(r.left+r.width/2-pr.left)+"px");
+    panel.classList.remove("in");void panel.offsetWidth;panel.classList.add("in");
+  }
+  track.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&cur>-1){e.preventDefault();btns[Math.max(0,Math.min(btns.length-1,cur+k))].focus()}});
+  open(years.length-1);
+  addEventListener("resize",()=>{if(cur<0)return;const r=btns[cur].getBoundingClientRect(),pr=yt.getBoundingClientRect();
+    panel.style.setProperty("--x",(r.left+r.width/2-pr.left)+"px")});
+
+  /* phones */
+  const m=document.getElementById("ytm");
+  years.slice().reverse().forEach(y=>{
+    const li=document.createElement("li");li.className="ytm-y";
+    li.innerHTML='<p class="ytm-n"></p><ul></ul>';li.firstChild.textContent=y.y;
+    y.list.forEach(e=>{const x=document.createElement("li");x.innerHTML='<span class="label"></span><span></span>';
+      x.firstChild.textContent=fmtDate(e);x.lastChild.textContent=e[3];li.lastChild.appendChild(x)});
+    m.appendChild(li);
+  });
+  if("IntersectionObserver" in window&&!reduce){
+    m.classList.add("anim");
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{root:m,threshold:.15});
+    m.querySelectorAll(".ytm-y").forEach(li=>io.observe(li));
+  }
+  m.addEventListener("scroll",()=>m.style.setProperty("--p",(m.scrollTop/(m.scrollHeight-m.clientHeight)||0).toFixed(4)),{passive:true});
+}
+
+/* ---- home: a glimpse into 2027, six paintings; the rest are for pre-order ---- */
+if(document.getElementById("gl")){
+  const T27={jan:"Sinners",feb:"Zendaya",mar:"Smino",apr:"The 4 in the 5",may:"Oliver Lewis",jun:"The Obama Presidential Center",jul:"The CROWN Act",aug:"Mamie Smith",sep:"Solange",oct:"Grace Wales Bonner",nov:"Olamide Olowe",dec:"The Wiz Live!"};
+  const K=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  const g=document.getElementById("gl"),more=document.getElementById("glMore"),note=document.getElementById("glNote"),dlg=document.getElementById("glDlg");
+  const SIX26=["feb","may","jun","aug","nov","dec"];
+  let y="2027";
+  const render=()=>{
+    g.innerHTML="";
+    const keys=y==="2027"?GLIMPSE27:SIX26;
+    keys.forEach((k,i)=>{
+      const n=K.indexOf(k),title=y==="2027"?T27[k]:ART[n].title;
+      const f=document.createElement("figure");f.className="gl-item";f.style.setProperty("--i",i);
+      const im=new Image();im.loading="lazy";im.src=(y==="2027"?"art27/":"art/")+k+"-sm.jpg";im.alt=title+", painted by Fritz von Eric for "+MONTHS[n]+" "+y;
+      const c=document.createElement("figcaption");c.innerHTML='<span class="label"></span><b></b>';
+      c.firstChild.textContent=MONTHS[n]+" "+y;c.lastChild.textContent=title;
+      f.appendChild(im);f.appendChild(c);g.appendChild(f);
+    });
+    g.classList.remove("swap");void g.offsetWidth;g.classList.add("swap");
+    note.textContent=y==="2027"?"6 of 12 paintings":"2026 · Sold out · 6 of 12 paintings";
+    more.textContent=y==="2027"?"See more":"See all of 2026";
+  };
+  document.querySelectorAll("#glYrs button").forEach(b=>b.onclick=()=>{y=b.dataset.y;
+    document.querySelectorAll("#glYrs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
+  more.onclick=()=>{if(y==="2026"){location.href="art.html";return}
+    if(dlg.showModal)dlg.showModal();else location.href="https://yournuclei.com/cart/49189433639049:1"};
+  document.getElementById("glX").onclick=()=>dlg.close();
+  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+  render();
+}
+
+/* ---- home: what the press has said ----
+   Quotes are taken word for word from the two articles. To add customer reviews,
+   add real ones here as {q:"...", who:"Name", src:"Verified buyer"}. */
+const QUOTES=[
+  {q:"It’s a cultural artifact meant to live in your home.",who:"Savannah West",src:"Home & Texture"},
+  {q:"Each piece carried weight. These are iconic, almost sacred moments in our collective history.",who:"Fritz von Eric",src:"Hypebae"},
+  {q:"I wanted to portray Blackness and Black excellence the way that I see it.",who:"Donye Taylor",src:"Hypebae"},
+  {q:"My goal is to make fine art accessible.",who:"Donye Taylor",src:"Home & Texture"},
+  {q:"This calendar was a moment. What’s next is the world around it.",who:"Fritz von Eric",src:"Hypebae"}
+];
+if(document.getElementById("qsTrack")){
+  const t=document.getElementById("qsTrack"),cnt=document.getElementById("qsCount");let i=0,timer;
+  QUOTES.forEach(q=>{const f=document.createElement("figure");f.className="qs-q";
+    f.innerHTML='<blockquote></blockquote><figcaption><b></b><span class="label"></span></figcaption>';
+    f.querySelector("blockquote").textContent="“"+q.q.replace(/[.]$/,"")+".”";f.querySelector("b").textContent=q.who;f.querySelector(".label").textContent=q.src;
+    t.appendChild(f)});
+  const show=n=>{i=(n+QUOTES.length)%QUOTES.length;[...t.children].forEach((f,k)=>{f.classList.toggle("on",k===i);f.setAttribute("aria-hidden",String(k!==i))});
+    cnt.textContent=(i+1)+" / "+QUOTES.length};
+  const go=d=>{clearInterval(timer);show(i+d)};
+  document.getElementById("qsPrev").onclick=()=>go(-1);document.getElementById("qsNext").onclick=()=>go(1);
+  show(0);if(!reduce)timer=setInterval(()=>show(i+1),7000);
+  let sx=null;t.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+  t.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null});
+}
+
+/* ---- phones: a menu button so every page is one tap away ---- */
+(function(){
+  const bar=document.querySelector(".bar"),nav=document.getElementById("nav");if(!bar||!nav)return;
+  const b=document.createElement("button");b.type="button";b.className="menu-btn";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","nav");b.textContent="Menu";
+  bar.insertBefore(b,nav);
+  const set=on=>{document.body.classList.toggle("menu-open",on);b.setAttribute("aria-expanded",String(on));b.textContent=on?"Close":"Menu"};
+  b.onclick=()=>set(!document.body.classList.contains("menu-open"));
+  nav.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+  addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
+})();
