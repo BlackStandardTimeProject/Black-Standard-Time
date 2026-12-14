@@ -359,6 +359,7 @@ const unitOf=e=>{
   const t=e[3];
   if(/\bborn\b|birth|celebrat|holiday|independence|juneteenth|graduat|acquitted|crowned|national hero|reunion|joint editorial|pop-up/i.test(t))return"Joy";
   if(/\bwins?\b|\bwon\b|gold medal|champion|medal|title|award|oscar|grammy|emmy|hall of fame|induct|record for|record-breaking|breaking the|most decorated|scor(ed|ing)|marathon|sold .*tickets|home run|miss (universe|america)|\bbeats\b|perfect 10|world record/i.test(t))return"Joy";
+  if(/creative director|artistic director|appointed|named .{0,30}director/i.test(t))return"Innovation";
   if(/premiere|sitcom|series|\btv\b|televis|aired|episode|meme|viral|phrase|feud|internet|red.carpet|fashion|stylist|\bstyle|headline|coachella|gala|\bhair|crown act|tiktok|vine|instagram|twitter|facebook|\bchart|tops the|billionaire|cover of|magazine|newspaper|march\b|marchers|boycott|freedom rides|dance|slang|kwanzaa/i.test(t))return"Culture";
   if(/paint|artist|exhibit|museum|gallery|album|mixtape|song|record(ed|ing)|\bsingle\b|poem|poet|novel|\bbook\b|author|photograph|opera|theat|stage play|film|movie|musical director|orchestra|conductor|sculpt|set design|boiler room|blues|billboard|releas|pavilion|portrait|starring/i.test(t))return"Art";
   if(/patent|invent|found(ed|s|er|ing)?\b|launch|establish|charter|company|software|network|online|digital|bank|\bceo\b|owner|entrepreneur|space|nasa|scien|cured|gene|surg|engineer|technolog|platform|business|college|university|school|law\b|senat|congress|governor|presiden|justice|admiral|elected|appointed|creative director|amendment|supreme court|ruling|ordained|pilot|explorer|directory|ivy league|degree|sworn|signed|first black/i.test(t))return"Innovation";
@@ -368,6 +369,28 @@ const unitOf=e=>{
 
 /* Paste your Formspree endpoint here, e.g. "https://formspree.io/f/abcdwxyz" */
 const FORM_ENDPOINT="https://formspree.io/f/mrppaaba";
+/* ---- birthday card emails: Mailchimp ----
+   Paste the "action" link from your Black Standard Time audience's embedded signup form here
+   (Audience > Signup forms > Embedded forms, the URL in <form action="...">), and the tag's ID.
+   Until it's filled in, sign-ups go to the Formspree inbox instead so no lead is lost. */
+const MAILCHIMP={action:"",tagId:""};
+function joinList(fields){
+  if(!MAILCHIMP.action){
+    return fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(Object.assign({type:"BST birthday card",_subject:"New birthday card sign-up"},fields))})
+      .then(r=>{if(!r.ok)throw new Error("That didn’t go through. Try again, or just download it below.")});
+  }
+  return new Promise((ok,no)=>{
+    const cb="mc"+Date.now(),q=new URLSearchParams(fields);if(MAILCHIMP.tagId)q.set("tags",MAILCHIMP.tagId);q.set("c",cb);
+    const s=document.createElement("script"),t=setTimeout(()=>{cleanup();no(new Error("That didn’t go through. Try again, or just download it below."))},12000);
+    const cleanup=()=>{clearTimeout(t);delete window[cb];s.remove()};
+    window[cb]=r=>{cleanup();
+      if(r&&r.result==="success")ok();
+      else if(r&&/already subscribed/i.test(r.msg||""))ok();
+      else no(new Error(((r&&r.msg)||"Something went wrong.").replace(/<[^>]*>/g,"").replace(/^\d+ - /,"")))};
+    s.src=MAILCHIMP.action.replace("/post?","/post-json?")+"&"+q;document.head.appendChild(s);
+  });
+}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---- hero tile ---- */
 const heroPicks=[[5,13],[1,20],[3,25],[7,5],[8,11],[9,12],[11,4],[2,16],[10,9],[12,11]].map(([m,d])=>M.find(e=>e[0]===m&&e[1]===d)).filter(Boolean);
@@ -796,10 +819,30 @@ if(document.getElementById("bdForm")){
   /* Save my card: a pop-up asks story (9:16) or post (4:5), each shown as a small preview */
   const dlg=document.getElementById("bdDlg"),blobs={};
   const canShare=b=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([b],"bst.png",{type:"image/png"})]}))}catch(_){return false}};
+  /* the card as an image link, made by /api/card, for the email */
+  const SITE=/blackstandardtime\.com$/.test(location.hostname)?location.origin:"https://blackstandardtime.com";
+  const cardURL=f=>{const e=state.e;if(!e)return"";const q=new URLSearchParams({m:state.m,d:state.d,y:e[2],u:unitOf(e),f,e:M27.includes(e)?"2027":"2026",t:e[3]});return SITE+"/api/card?"+q};
+  const vEmail=document.getElementById("bdVEmail"),vPick=document.getElementById("bdVPick");
+  const toPick=(sent)=>{vEmail.hidden=true;vPick.hidden=false;
+    document.getElementById("bdPickK").textContent=sent?"Check your inbox":"Save my card";
+    document.getElementById("bdPickH").textContent=sent?"It’s on the way. Want it now too?":"Story or post?"};
   document.getElementById("bdSave").addEventListener("click",async()=>{
     const art=await loadImg(state.e&&M27.includes(state.e)?"art27/"+K27[state.m-1]+".jpg":"art/"+ART[state.m-1].k+".jpg");
     for(const f of ["story","post"]){const c=document.getElementById("bdPv_"+f);paint(c,f,art);blobs[f]=await new Promise(r=>c.toBlob(r,"image/png"))}
+    vEmail.hidden=false;vPick.hidden=true;document.getElementById("bdEmMsg").textContent="";
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  });
+  document.getElementById("bdSkip").onclick=()=>toPick(false);
+  document.getElementById("bdEm").addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    const inp=document.getElementById("bdEmail"),msg=document.getElementById("bdEmMsg"),go=document.getElementById("bdEmGo"),email=inp.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Check your email address.";inp.focus();return}
+    const e=state.e;
+    const fields={EMAIL:email,BDATE:MONTHS[state.m-1]+" "+state.d,UNIT:e?unitOf(e):"",MOMENT:e?(e[3].length>250?e[3].slice(0,247)+"…":e[3]):"",MYEAR:e?String(e[2]):"",STORYURL:cardURL("story"),POSTURL:cardURL("post")};
+    go.disabled=true;go.textContent="Sending…";
+    try{await joinList(fields);toPick(true)}
+    catch(err){msg.textContent=err&&err.message?err.message:"That didn’t go through. Try again, or just download it below."}
+    finally{go.disabled=false;go.textContent="Email me my card"}
   });
   dlg.querySelectorAll("[data-f]").forEach(btn=>btn.addEventListener("click",async()=>{
     const f=btn.dataset.f,b=blobs[f];if(!b)return;
