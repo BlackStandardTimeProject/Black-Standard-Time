@@ -929,3 +929,4 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 @media (max-width:860px){.comm-head{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.comm-head .comm-tag{font-size:8.1vw}}
 .ch-proof > .comm:first-child{padding-top:0}
+#bdCard,#bdCard:hover{transform:none}
