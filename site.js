@@ -612,7 +612,7 @@ document.getElementById("wlForm").addEventListener("submit",async ev=>{
    ====================================================== */
 const DOY=(m,d)=>{const t=[0,31,59,90,120,151,181,212,243,273,304,334];return t[m-1]+Math.min(d,m===2?28:31)};
 function momentsFor(m,d){
-  const exact=ARCHIVE.filter(e=>e[0]===m&&e[1]===d).filter((e,i,a)=>a.findIndex(x=>x[2]===e[2])===i);
+  const exact=ARCHIVE.filter(e=>e[0]===m&&e[1]===d).filter((e,i,a)=>a.findIndex(x=>x[2]===e[2]&&x[3].slice(0,40)===e[3].slice(0,40))===i);
   if(exact.length)return {exact:true,m,d,list:exact};
   const me=DOY(m,d);let best=null,bd=999;
   ARCHIVE.forEach(e=>{let k=Math.abs(DOY(e[0],e[1])-me);k=Math.min(k,365-k);if(k<bd){bd=k;best=e}});
