@@ -353,6 +353,18 @@ const M27=[
 ];
 /* the whole archive: every edition's dates */
 const ARCHIVE=M27.concat(M);
+/* ---- which of the four standards (units of time) a moment is measured in ---- */
+const UNITS={Art:"#E0463C",Innovation:"#8FB8F0",Culture:"#3BA36E",Joy:"#E6B87B"};
+const unitOf=e=>{
+  const t=e[3];
+  if(/\bborn\b|birth|celebrat|holiday|independence|juneteenth|graduat|acquitted|crowned|national hero|reunion|joint editorial|pop-up/i.test(t))return"Joy";
+  if(/\bwins?\b|\bwon\b|gold medal|champion|medal|title|award|oscar|grammy|emmy|hall of fame|induct|record for|record-breaking|breaking the|most decorated|scor(ed|ing)|marathon|sold .*tickets|home run|miss (universe|america)|\bbeats\b|perfect 10|world record/i.test(t))return"Joy";
+  if(/premiere|sitcom|series|\btv\b|televis|aired|episode|meme|viral|phrase|feud|internet|red.carpet|fashion|stylist|\bstyle|headline|coachella|gala|\bhair|crown act|tiktok|vine|instagram|twitter|facebook|\bchart|tops the|billionaire|cover of|magazine|newspaper|march\b|marchers|boycott|freedom rides|dance|slang|kwanzaa/i.test(t))return"Culture";
+  if(/paint|artist|exhibit|museum|gallery|album|mixtape|song|record(ed|ing)|\bsingle\b|poem|poet|novel|\bbook\b|author|photograph|opera|theat|stage play|film|movie|musical director|orchestra|conductor|sculpt|set design|boiler room|blues|billboard|releas|pavilion|portrait|starring/i.test(t))return"Art";
+  if(/patent|invent|found(ed|s|er|ing)?\b|launch|establish|charter|company|software|network|online|digital|bank|\bceo\b|owner|entrepreneur|space|nasa|scien|cured|gene|surg|engineer|technolog|platform|business|college|university|school|law\b|senat|congress|governor|presiden|justice|admiral|elected|appointed|creative director|amendment|supreme court|ruling|ordained|pilot|explorer|directory|ivy league|degree|sworn|signed|first black/i.test(t))return"Innovation";
+  return"Culture";
+};
+
 
 /* Paste your Formspree endpoint here, e.g. "https://formspree.io/f/abcdwxyz" */
 const FORM_ENDPOINT="https://formspree.io/f/mrppaaba";
@@ -682,6 +694,23 @@ if(document.getElementById("bdForm")){
     ctx.textAlign="right";ctx.fillText("BLACKSTANDARDTIME.COM",W-P,H-86);ctx.textAlign="left";
     ctx.globalAlpha=.28;ctx.font=`500 20px ${F}`;ctx.fillText("ART: FRITZ VON ERIC",P,H-48);
     ctx.globalAlpha=1;ctx.letterSpacing="0px"};
+  const UNIT_IC={
+    Art:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4c0-4.6-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="8" r="1.2"/></svg>',
+    Innovation:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+    Culture:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>',
+    Joy:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'};
+  /* the reveal: the four units flick past like a departure board, then land on yours */
+  let spin=0;
+  const reveal=u=>{
+    const w=document.getElementById("bdUnitW"),ic=document.getElementById("bdUnitIc"),box=document.getElementById("bdUnit");if(!w)return;
+    const my=++spin,names=Object.keys(UNITS),land=()=>{w.textContent=u;ic.innerHTML=UNIT_IC[u];box.style.setProperty("--u",UNITS[u]);box.classList.remove("spin");box.classList.add("landed")};
+    box.classList.remove("landed");
+    if(reduce){land();return}
+    box.classList.add("spin");let k=0;const steps=10+names.indexOf(u);
+    const tick=()=>{if(my!==spin)return;if(k>=steps){land();return}
+      const n=names[k%names.length];w.textContent=n;ic.innerHTML=UNIT_IC[n];box.style.setProperty("--u",UNITS[n]);k++;setTimeout(tick,60+k*9)};
+    tick();
+  };
   async function draw(){
     const my=++drawing;
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
@@ -692,7 +721,7 @@ if(document.getElementById("bdForm")){
   }
   /* paints the card onto canvas c, as a 9:16 story or a 4:5 post */
   function paint(c,f,art){
-    const {m,d,e,exact}=state;
+    const {m,d,e,exact}=state,u=e?unitOf(e):null;
     const post=f==="post",W=1080,H=post?1350:1920;
     if(c.height!==H){c.width=W;c.height=H}
         const ctx=c.getContext("2d");
@@ -704,8 +733,8 @@ if(document.getElementById("bdForm")){
       /* wordmark */
       ctx.fillStyle="#fff";ctx.font=`500 46px ${F}`;
       ctx.fillText("BLACK",P,150);ctx.fillText("STANDARD",P,198);ctx.fillText("TIME",P+90,246);
-      ctx.textAlign="right";ctx.font=`500 24px ${F}`;ctx.fillStyle="#9A9A9E";ctx.letterSpacing="4px";
-      ctx.fillText("MY DAY IN BLACK HISTORY",W-P,150);ctx.letterSpacing="0px";ctx.textAlign="left";
+      ctx.textAlign="right";ctx.font=`500 24px ${F}`;ctx.fillStyle=u?UNITS[u]:"#9A9A9E";ctx.letterSpacing="4px";
+      ctx.fillText(u?"MEASURED IN "+u.toUpperCase():"MY DAY IN BLACK HISTORY",W-P,150);ctx.letterSpacing="0px";ctx.textAlign="left";
       /* the painting */
       const S=W-P*2,iy=300;
       if(art)ctx.drawImage(art,P,iy,S,S);else{ctx.fillStyle="#111";ctx.fillRect(P,iy,S,S)}
@@ -725,8 +754,8 @@ if(document.getElementById("bdForm")){
       const P=72;
       ctx.fillStyle="#fff";ctx.font=`500 38px ${F}`;
       ctx.fillText("BLACK STANDARD TIME",P,118);
-      ctx.textAlign="right";ctx.font=`500 22px ${F}`;ctx.fillStyle="#9A9A9E";ctx.letterSpacing="4px";
-      ctx.fillText("MY DAY IN BLACK HISTORY",W-P,114);ctx.letterSpacing="0px";ctx.textAlign="left";
+      ctx.textAlign="right";ctx.font=`500 22px ${F}`;ctx.fillStyle=u?UNITS[u]:"#9A9A9E";ctx.letterSpacing="4px";
+      ctx.fillText(u?"MEASURED IN "+u.toUpperCase():"MY DAY IN BLACK HISTORY",W-P,114);ctx.letterSpacing="0px";ctx.textAlign="left";
       const S=640,iy=172;
       if(art)ctx.drawImage(art,P,iy,S,S);else{ctx.fillStyle="#111";ctx.fillRect(P,iy,S,S)}
       const cx=P+S+40,cw=W-P-cx;
@@ -746,14 +775,14 @@ if(document.getElementById("bdForm")){
   function show(m,d){
     const r=momentsFor(m,d);
     state={m,d,e:r.list[0],exact:r.exact};
-    document.getElementById("bdKicker").textContent=r.exact?(r.list.length>1?r.list.length+" moments on "+MONTHS[m-1]+" "+d+". Pick one for your card.":"On "+MONTHS[m-1]+" "+d):"Nothing on "+MONTHS[m-1]+" "+d+" yet. Here's the closest.";
+    document.getElementById("bdKicker").textContent=r.exact?(r.list.length>1?r.list.length+" moments on "+MONTHS[m-1]+" "+d+". Each has its own unit. Pick one for your card.":"On "+MONTHS[m-1]+" "+d):"Nothing on "+MONTHS[m-1]+" "+d+" yet. Here's the closest.";
     picks.innerHTML="";
     r.list.forEach((e,i)=>{const b=document.createElement("button");b.type="button";b.className="bd-pick";b.setAttribute("role","radio");
       b.setAttribute("aria-checked",String(i===0));b.innerHTML='<span class="y"></span><span class="t"></span>';
       b.querySelector(".y").textContent=e[2];b.querySelector(".t").textContent=e[3];
-      b.onclick=()=>{picks.querySelectorAll(".bd-pick").forEach(x=>x.setAttribute("aria-checked",String(x===b)));state.e=e;draw()};
+      b.onclick=()=>{picks.querySelectorAll(".bd-pick").forEach(x=>x.setAttribute("aria-checked",String(x===b)));state.e=e;draw();reveal(unitOf(e))};
       picks.appendChild(b)});
-    res.hidden=false;draw();
+    res.hidden=false;draw();reveal(unitOf(state.e));
   }
   document.getElementById("bdForm").addEventListener("submit",ev=>{ev.preventDefault();
     const m=+mSel.value,d=+dSel.value;if(!m||!d){(m?dSel:mSel).focus();return}show(m,d)});

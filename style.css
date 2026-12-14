@@ -975,3 +975,18 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .bd-opt b{font:500 20px/1 var(--grot);text-transform:uppercase;letter-spacing:-.01em}
 .bd-opt .label{color:#55555A;margin:0}
 #bdPv_story{aspect-ratio:9/16}#bdPv_post{aspect-ratio:4/5}
+
+/* birthday: what unit of time is your birthday measured in */
+.bd-sub{margin:-12px 0 28px;color:var(--grey);font-size:17px;line-height:1.5;max-width:30em}
+.bd-unit{--u:#fff;margin:0 0 20px;padding:20px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bd-unit .label{margin:0 0 8px}
+.bd-unit-w{display:flex;align-items:center;gap:16px;margin:0}
+.bd-unit-w b{font:500 clamp(48px,6vw,88px)/.9 var(--grot);letter-spacing:-.04em;text-transform:uppercase;color:var(--u);transition:color .15s}
+.bd-unit-ic{width:clamp(36px,4vw,56px);height:clamp(36px,4vw,56px);color:var(--u);flex:none}
+.bd-unit-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bd-unit.spin b{filter:blur(.6px)}
+.bd-unit.landed b{animation:bd-land .5s cubic-bezier(.2,.8,.1,1)}
+.bd-unit.landed .bd-unit-ic{animation:bd-land .5s .05s cubic-bezier(.2,.8,.1,1) both}
+@keyframes bd-land{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bd-unit.landed b,.bd-unit.landed .bd-unit-ic{animation:none}}
+@media (max-width:900px){.bd-left > .bd-sub{order:2}.bd-left > .bd-h{order:2}.bd-left > .ch-n{order:1}.bd-form{order:3}.bd-res{order:4}.bd-right{order:5}.bd-share{order:6}}

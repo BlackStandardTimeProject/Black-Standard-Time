@@ -138,17 +138,22 @@
   <div class="wrap bd">
     <div class="bd-left">
       <p class="label ch-n">Your day in Black history</p>
-      <h2 id="bdH" class="ch-h bd-h"><span>What happened</span><span>on your</span><span>birthday?</span></h2>
+      <h2 id="bdH" class="ch-h bd-h"><span>What is your</span><span>birthday</span><span>measured in?</span></h2>
+      <p class="bd-sub">Time is measured in seconds, minutes and hours. History is measured in art, innovation, culture and joy. Pick your birthday to find your unit of time.</p>
       <form class="bd-form" id="bdForm" novalidate>
         <p class="bd-step label">Pick a date</p>
         <div class="bd-sel">
           <label class="sr" for="bdMonth">Month</label><select id="bdMonth"></select>
           <label class="sr" for="bdDay">Day</label><select id="bdDay"></select>
         </div>
-        <button class="btn primary bd-go" type="submit">Find my moment</button>
+        <button class="btn primary bd-go" type="submit">Find my unit of time</button>
         <button class="bd-rand" type="button" id="bdRandom">or surprise me <span aria-hidden="true">→</span></button>
       </form>
       <div class="bd-res" id="bdRes" aria-live="polite" hidden>
+        <div class="bd-unit" id="bdUnit">
+          <p class="label">Your birthday is measured in</p>
+          <p class="bd-unit-w"><b id="bdUnitW"></b><span class="bd-unit-ic" id="bdUnitIc" aria-hidden="true"></span></p>
+        </div>
         <p class="label" id="bdKicker"></p>
         <div class="bd-picks" id="bdPicks" role="radiogroup" aria-label="Pick the moment for your card"></div>
       </div>
