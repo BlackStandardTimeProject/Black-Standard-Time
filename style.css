@@ -921,3 +921,5 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
   .mark::before{content:"BST";font-size:15px;letter-spacing:.14em}
   .nav a.cta{white-space:nowrap}
 }
+.def-lede p{margin:0}
+.def-lede p + p{margin-top:1em;color:var(--white)}
