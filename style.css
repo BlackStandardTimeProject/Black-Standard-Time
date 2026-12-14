@@ -990,3 +990,5 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 @keyframes bd-land{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.bd-unit.landed b,.bd-unit.landed .bd-unit-ic{animation:none}}
 @media (max-width:900px){.bd-left > .bd-sub{order:2}.bd-left > .bd-h{order:2}.bd-left > .ch-n{order:1}.bd-form{order:3}.bd-res{order:4}.bd-right{order:5}.bd-share{order:6}}
+.bd-go[hidden],.bd-share[hidden]{display:none}
+.bd-share:not([hidden]){animation:yt-in .45s cubic-bezier(.2,.7,.1,1) both}

@@ -680,6 +680,10 @@ if(document.getElementById("bdForm")){
   const days=()=>{const m=+mSel.value||1,n=[31,29,31,30,31,30,31,31,30,31,30,31][m-1],v=dSel.value;
     dSel.innerHTML='<option value="">Day</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");if(v&&+v<=n)dSel.value=v};
   days();mSel.addEventListener("change",days);
+  const goBtn=document.querySelector("#bdForm .bd-go"),shareBox=document.querySelector(".bd-share");
+  const stage=found=>{if(goBtn)goBtn.hidden=found;if(shareBox)shareBox.hidden=!found};
+  stage(false);
+  [mSel,dSel].forEach(x=>x.addEventListener("change",()=>stage(false)));
   const cv=document.getElementById("bdCard"),res=document.getElementById("bdRes"),picks=document.getElementById("bdPicks");
   const K27=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
   let state={m:0,d:0,e:null,exact:true},blob=null,drawing=0;
@@ -784,6 +788,8 @@ if(document.getElementById("bdForm")){
       b.onclick=()=>{picks.querySelectorAll(".bd-pick").forEach(x=>x.setAttribute("aria-checked",String(x===b)));state.e=e;draw();reveal(unitOf(e))};
       picks.appendChild(b)});
     res.hidden=false;draw();reveal(unitOf(state.e));
+    /* one button at a time: once the unit lands, "Find" steps aside and "Save my card" takes its place */
+    stage(true);
   }
   document.getElementById("bdForm").addEventListener("submit",ev=>{ev.preventDefault();
     const m=+mSel.value,d=+dSel.value;if(!m||!d){(m?dSel:mSel).focus();return}show(m,d)});
