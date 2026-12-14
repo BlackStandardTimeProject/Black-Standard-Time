@@ -927,3 +927,4 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .comm-tag{font-size:clamp(30px,7.2vw,96px);letter-spacing:-.04em;white-space:nowrap}
 .comm-head{grid-template-columns:minmax(0,1fr) auto}
 @media (max-width:860px){.comm-head{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.comm-tag{font-size:8.1vw}}
