@@ -962,3 +962,6 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
   .bd-right{order:5;justify-self:center;max-width:300px;margin-top:36px}
   .bd-share{order:6;max-width:none}
 }
+.bd-fmt{margin:10px 0 4px}
+.bd-fmt button{white-space:nowrap}
+#bdCard{transition:aspect-ratio .3s}

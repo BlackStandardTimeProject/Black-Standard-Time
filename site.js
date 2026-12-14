@@ -676,39 +676,70 @@ if(document.getElementById("bdForm")){
   const wrap=(ctx,text,maxW)=>{const w=text.split(" ");const lines=[];let l="";
     w.forEach(word=>{const t=l?l+" "+word:word;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=word}else l=t});if(l)lines.push(l);return lines};
   const F='"Helvetica Neue", Helvetica, Archivo, Arial, sans-serif';
+  /* faint watermark, in the margin under everything: handle left, website right */
+  const foot=(ctx,W,H,P)=>{
+    ctx.globalAlpha=.42;ctx.fillStyle="#fff";ctx.font=`500 26px ${F}`;ctx.letterSpacing="3px";
+    ctx.fillText("@ONBLACKSTANDARDTIME",P,H-86);
+    ctx.textAlign="right";ctx.fillText("BLACKSTANDARDTIME.COM",W-P,H-86);ctx.textAlign="left";
+    ctx.globalAlpha=.28;ctx.font=`500 20px ${F}`;ctx.fillText("ART: FRITZ VON ERIC",P,H-48);
+    ctx.globalAlpha=1;ctx.letterSpacing="0px"};
+  let fmt="story";
   async function draw(){
     const my=++drawing;
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     const {m,d,e,exact}=state,is27=e&&M27.includes(e);
     const art=await loadImg(is27?"art27/"+K27[m-1]+".jpg":"art/"+ART[m-1].k+".jpg");
     if(my!==drawing)return;
-    const ctx=cv.getContext("2d"),W=1080,H=1920,P=84;
-    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
-    /* wordmark */
-    ctx.fillStyle="#fff";ctx.textBaseline="alphabetic";ctx.font=`500 46px ${F}`;
-    ctx.fillText("BLACK",P,150);ctx.fillText("STANDARD",P,198);ctx.fillText("TIME",P+90,246);
-    ctx.textAlign="right";ctx.font=`500 24px ${F}`;ctx.fillStyle="#9A9A9E";ctx.letterSpacing="4px";
-    ctx.fillText("MY DAY IN BLACK HISTORY",W-P,150);ctx.letterSpacing="0px";ctx.textAlign="left";
-    /* the painting */
-    const S=W-P*2,iy=300;
-    if(art)ctx.drawImage(art,P,iy,S,S);else{ctx.fillStyle="#111";ctx.fillRect(P,iy,S,S)}
-    /* date */
-    let y=iy+S+70;
-    ctx.fillStyle="#fff";ctx.font=`500 44px ${F}`;ctx.fillText(MONTHS[m-1].toUpperCase(),P,y);
-    ctx.font=`500 220px ${F}`;ctx.letterSpacing="-10px";ctx.fillText(String(d),P-8,y+205);ctx.letterSpacing="0px";
-    if(e){ctx.textAlign="right";ctx.font=`500 44px ${F}`;ctx.fillText(String(e[2]),W-P,y+205);ctx.textAlign="left"}
-    y+=245;ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(W-P,y);ctx.stroke();
-    ctx.font=`400 40px ${F}`;ctx.fillStyle="#fff";
+    const post=fmt==="post",W=1080,H=post?1350:1920;
+    if(cv.height!==H){cv.width=W;cv.height=H}
+    cv.style.aspectRatio=post?"4/5":"9/16";
+    const ctx=cv.getContext("2d");
+    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.textBaseline="alphabetic";
     const pre=e&&!exact?`Closest moment, ${MONTHS[e[0]-1]} ${e[1]}: `:"";
-    let lines=wrap(ctx,e?pre+e[3]:"Pick your birthday to find your moment.",W-P*2);
-    if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].replace(/\s+\S*$/,"")+"…"}
-    lines.forEach((l,i)=>ctx.fillText(l,P,y+64+i*54));
-    /* faint watermark, in the margin under everything: handle left, website right */
-    ctx.globalAlpha=.42;ctx.fillStyle="#fff";ctx.font=`500 26px ${F}`;ctx.letterSpacing="3px";
-    ctx.fillText("@ONBLACKSTANDARDTIME",P,H-86);
-    ctx.textAlign="right";ctx.fillText("BLACKSTANDARDTIME.COM",W-P,H-86);ctx.textAlign="left";
-    ctx.globalAlpha=.28;ctx.font=`500 20px ${F}`;ctx.fillText("ART: FRITZ VON ERIC",P,H-48);
-    ctx.globalAlpha=1;ctx.letterSpacing="0px";
+    const body=e?pre+e[3]:"Pick your birthday to find your moment.";
+    if(!post){
+      const P=84;
+      /* wordmark */
+      ctx.fillStyle="#fff";ctx.font=`500 46px ${F}`;
+      ctx.fillText("BLACK",P,150);ctx.fillText("STANDARD",P,198);ctx.fillText("TIME",P+90,246);
+      ctx.textAlign="right";ctx.font=`500 24px ${F}`;ctx.fillStyle="#9A9A9E";ctx.letterSpacing="4px";
+      ctx.fillText("MY DAY IN BLACK HISTORY",W-P,150);ctx.letterSpacing="0px";ctx.textAlign="left";
+      /* the painting */
+      const S=W-P*2,iy=300;
+      if(art)ctx.drawImage(art,P,iy,S,S);else{ctx.fillStyle="#111";ctx.fillRect(P,iy,S,S)}
+      /* date */
+      let y=iy+S+70;
+      ctx.fillStyle="#fff";ctx.font=`500 44px ${F}`;ctx.fillText(MONTHS[m-1].toUpperCase(),P,y);
+      ctx.font=`500 220px ${F}`;ctx.letterSpacing="-10px";ctx.fillText(String(d),P-8,y+205);ctx.letterSpacing="0px";
+      if(e){ctx.textAlign="right";ctx.font=`500 44px ${F}`;ctx.fillText(String(e[2]),W-P,y+205);ctx.textAlign="left"}
+      y+=245;ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(W-P,y);ctx.stroke();
+      ctx.font=`400 40px ${F}`;ctx.fillStyle="#fff";
+      let lines=wrap(ctx,body,W-P*2);
+      if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].replace(/\s+\S*$/,"")+"…"}
+      lines.forEach((l,i)=>ctx.fillText(l,P,y+64+i*54));
+      foot(ctx,W,H,P);
+    }else{
+      /* 4:5 post: painting on the left, the date beside it, the moment underneath */
+      const P=72;
+      ctx.fillStyle="#fff";ctx.font=`500 38px ${F}`;
+      ctx.fillText("BLACK STANDARD TIME",P,118);
+      ctx.textAlign="right";ctx.font=`500 22px ${F}`;ctx.fillStyle="#9A9A9E";ctx.letterSpacing="4px";
+      ctx.fillText("MY DAY IN BLACK HISTORY",W-P,114);ctx.letterSpacing="0px";ctx.textAlign="left";
+      const S=640,iy=172;
+      if(art)ctx.drawImage(art,P,iy,S,S);else{ctx.fillStyle="#111";ctx.fillRect(P,iy,S,S)}
+      const cx=P+S+40,cw=W-P-cx;
+      ctx.fillStyle="#fff";ctx.font=`500 36px ${F}`;ctx.fillText(MONTHS[m-1].toUpperCase(),cx,iy+34);
+      let fs=210;ctx.font=`500 ${fs}px ${F}`;ctx.letterSpacing="-10px";
+      while(ctx.measureText(String(d)).width>cw&&fs>120){fs-=10;ctx.font=`500 ${fs}px ${F}`}
+      ctx.fillText(String(d),cx-6,iy+34+fs*.86);ctx.letterSpacing="0px";
+      if(e){ctx.font=`500 36px ${F}`;ctx.fillText(String(e[2]),cx,iy+S)}
+      let y=iy+S+48;ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(W-P,y);ctx.stroke();
+      ctx.font=`400 38px ${F}`;ctx.fillStyle="#fff";
+      let lines=wrap(ctx,body,W-P*2);
+      if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].replace(/\s+\S*$/,"")+"…"}
+      lines.forEach((l,i)=>ctx.fillText(l,P,y+60+i*50));
+      foot(ctx,W,H,P);
+    }
     blob=await new Promise(r=>cv.toBlob(b=>r(b),"image/png"));
     try{shareBtn.hidden=!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],"bst.png",{type:"image/png"})]}))}catch(_){shareBtn.hidden=true}
     /* one main button: Share when the phone can share, otherwise Save */
@@ -734,7 +765,9 @@ if(document.getElementById("bdForm")){
   try{mSel.value="10";days();dSel.value="21"}catch(_){}
   (()=>{const r=momentsFor(state.m,state.d);state.e=r.list.find(e=>/Wales Bonner/.test(e[3]))||r.list[0];state.exact=r.exact})();
   draw();
-  const fname=()=>`black-standard-time-${MONTHS[state.m-1].toLowerCase()}-${state.d}.png`;
+  const fname=()=>`black-standard-time-${MONTHS[state.m-1].toLowerCase()}-${state.d}-${fmt}.png`;
+  document.querySelectorAll("#bdFmt button").forEach(b=>b.onclick=()=>{fmt=b.dataset.f;
+    document.querySelectorAll("#bdFmt button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
   document.getElementById("bdSave").addEventListener("click",()=>{
     if(!blob)return;const u=URL.createObjectURL(blob),a=document.createElement("a");
     a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
