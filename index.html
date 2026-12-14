@@ -140,21 +140,24 @@
       <p class="label ch-n">Your day in Black history</p>
       <h2 id="bdH" class="ch-h bd-h"><span>What happened</span><span>on your</span><span>birthday?</span></h2>
       <form class="bd-form" id="bdForm" novalidate>
-        <label class="sr" for="bdMonth">Month</label><select id="bdMonth"></select>
-        <label class="sr" for="bdDay">Day</label><select id="bdDay"></select>
-        <button class="btn primary" type="submit">Find my moment</button>
-        <button class="btn ghost" type="button" id="bdRandom">Surprise me</button>
+        <p class="bd-step label"><b>01</b> Pick a date</p>
+        <div class="bd-sel">
+          <label class="sr" for="bdMonth">Month</label><select id="bdMonth"></select>
+          <label class="sr" for="bdDay">Day</label><select id="bdDay"></select>
+        </div>
+        <button class="btn primary bd-go" type="submit">Find my moment</button>
+        <button class="bd-rand" type="button" id="bdRandom">or surprise me <span aria-hidden="true">→</span></button>
       </form>
       <div class="bd-res" id="bdRes" aria-live="polite" hidden>
         <p class="label" id="bdKicker"></p>
         <div class="bd-picks" id="bdPicks" role="radiogroup" aria-label="Pick the moment for your card"></div>
       </div>
       <div class="bd-share">
-        <p class="bd-share-h">Post it to your story</p>
-        <ol class="bd-steps"><li>Save your card</li><li>Add it to your story</li><li>Tag <b>@onblackstandardtime</b></li></ol>
-        <div class="ctas">
+        <p class="bd-step label"><b>02</b> Post it to your story</p>
+        <p class="bd-how">Save your card, add it to your story and tag <b>@onblackstandardtime</b>.</p>
+        <div class="bd-btns">
           <button class="btn primary" type="button" id="bdShare" hidden>Share to your story</button>
-          <button class="btn ghost" type="button" id="bdSave">Save my card</button>
+          <button class="btn primary" type="button" id="bdSave">Save my card</button>
         </div>
       </div>
     </div>

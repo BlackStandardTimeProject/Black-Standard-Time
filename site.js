@@ -711,6 +711,8 @@ if(document.getElementById("bdForm")){
     ctx.globalAlpha=1;ctx.letterSpacing="0px";
     blob=await new Promise(r=>cv.toBlob(b=>r(b),"image/png"));
     try{shareBtn.hidden=!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],"bst.png",{type:"image/png"})]}))}catch(_){shareBtn.hidden=true}
+    /* one main button: Share when the phone can share, otherwise Save */
+    {const sv=document.getElementById("bdSave");sv.classList.toggle("primary",shareBtn.hidden);sv.classList.toggle("ghost",!shareBtn.hidden)}
   }
   function show(m,d){
     const r=momentsFor(m,d);

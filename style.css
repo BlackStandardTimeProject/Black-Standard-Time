@@ -935,3 +935,30 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 .bd-h span{display:block;white-space:nowrap}
 .bd .bd-h,.bday-page .bd-h{font-size:clamp(34px,4.6vw,72px)}
 @media (max-width:900px){.bd .bd-h,.bday-page .bd-h{font-size:min(10.6vw,76px)}}
+
+/* birthday: clearer hierarchy, one step at a time */
+.bd .ch-n{margin-bottom:18px}
+.bd .bd-h{margin-bottom:clamp(32px,4vw,48px)}
+.bd-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:520px;border:0;padding:0;background:none}
+.bd-step{display:flex;align-items:center;gap:12px;margin:0 0 4px!important;color:var(--white)!important}
+.bd-step b{font-weight:500;color:var(--grey)}
+.bd-sel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:12px}
+.bd-sel select{font-size:18px;padding:16px;width:100%}
+.bd-go{width:100%;justify-content:center}
+.bd-rand{justify-self:start;background:none;border:0;padding:6px 0;color:var(--grey);font:500 12px/1.2 var(--grot);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid transparent}
+.bd-rand:hover{color:var(--white);border-bottom-color:var(--white)}
+.bd-res{margin-top:24px;max-width:520px}
+.bd-share{margin-top:clamp(32px,4vw,44px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--line);max-width:520px}
+.bd-how{margin:6px 0 20px;color:var(--grey);font-size:16px;line-height:1.5}
+.bd-how b{color:var(--white);font-weight:500}
+.bd-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.bd-btns .btn{justify-content:center}
+.bd-btns .btn[hidden]{display:none}
+/* phones: heading, then the date, then the card, then sharing */
+@media (max-width:900px){
+  .bd{grid-template-columns:minmax(0,1fr);gap:0}
+  .bd-left{display:contents}
+  .bd-left > .ch-n{order:1}.bd-left > .bd-h{order:2}.bd-form{order:3}.bd-res{order:4}
+  .bd-right{order:5;justify-self:center;max-width:300px;margin-top:36px}
+  .bd-share{order:6;max-width:none}
+}
