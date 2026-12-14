@@ -926,7 +926,9 @@ if(document.getElementById("gal")){
 
 /* the archive, de-duplicated and oldest first (used by the timeline and the archive page) */
 const ALL=(()=>{const seen=new Set(),out=[];
-  ARCHIVE.forEach(e=>{const k=e[0]+"-"+e[1]+"-"+e[2];if(!seen.has(k)){seen.add(k);out.push(e)}});
+  /* the same date can hold several moments, so only drop a repeat of the same moment (same date and same opening words) */
+  const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,40);
+  ARCHIVE.forEach(e=>{const k=e[0]+"-"+e[1]+"-"+e[2]+"-"+norm(e[3]);if(!seen.has(k)){seen.add(k);out.push(e)}});
   return out.sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1]-b[1])})();
 const fmtDate=e=>MONTHS[e[0]-1].slice(0,3)+" "+e[1];
 
