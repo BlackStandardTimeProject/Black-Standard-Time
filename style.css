@@ -990,15 +990,3 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
 @keyframes bd-land{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.bd-unit.landed b,.bd-unit.landed .bd-unit-ic{animation:none}}
 @media (max-width:900px){.bd-left > .bd-sub{order:2}.bd-left > .bd-h{order:2}.bd-left > .ch-n{order:1}.bd-form{order:3}.bd-res{order:4}.bd-right{order:5}.bd-share{order:6}}
-
-/* get my card: email first */
-.bd-em{display:grid;gap:10px;margin-top:4px}
-.bd-em input{width:100%;font:17px var(--grot);padding:15px 16px;border:1px solid #BDBDC2;border-radius:0;background:#fff;color:#000}
-.bd-em input:focus{outline:0;border-color:#000}
-.bd-em .btn{justify-content:center}
-.bd-em-fine{margin:2px 0 0;font-size:13px;color:#6A6A70}
-.bd-em-msg{margin:0;min-height:1.2em;font-size:14px;color:#B3261E}
-.bd-skip{margin-top:14px;background:none;border:0;padding:4px 0;color:#55555A;font:500 12px/1.2 var(--grot);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.bd-skip:hover{color:#000}
-.bd-v[hidden]{display:none}
-.bd-dlg .bd-em{background:none;border:0;padding:0;box-shadow:none}

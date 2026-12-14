@@ -54,9 +54,9 @@
       </div>
       <div class="bd-share">
         <p class="bd-step label">Post it</p>
-        <p class="bd-how">We’ll email you your card for your story and your feed. Post it and tag <b>@onblackstandardtime</b>.</p>
+        <p class="bd-how">Save your card for your story or your feed, then tag <b>@onblackstandardtime</b>.</p>
         <div class="bd-btns">
-          <button class="btn primary" type="button" id="bdSave">Get my card</button>
+          <button class="btn primary" type="button" id="bdSave">Save my card</button>
         </div>
       </div>
     </div>
@@ -66,26 +66,11 @@
   </div>
   <dialog class="gl-dlg bd-dlg" id="bdDlg" aria-labelledby="bdDlgH">
     <button type="button" class="gl-x" id="bdDlgX" aria-label="Close">Close ✕</button>
-    <div class="bd-v" id="bdVEmail">
-      <p class="label">Get your card</p>
-      <h2 id="bdDlgH" class="gl-dlg-h">Where should we send it?</h2>
-      <p class="gl-dlg-p">We'll email you your card in both sizes, for your story and your feed.</p>
-      <form class="bd-em" id="bdEm" novalidate>
-        <label class="sr" for="bdEmail">Email</label>
-        <input id="bdEmail" type="email" autocomplete="email" placeholder="Your email" required maxlength="120">
-        <button class="btn primary" type="submit" id="bdEmGo">Email me my card</button>
-        <p class="bd-em-fine">You'll also get occasional emails from Black Standard Time. Unsubscribe anytime.</p>
-        <p class="bd-em-msg" id="bdEmMsg" aria-live="polite"></p>
-      </form>
-      <button type="button" class="bd-skip" id="bdSkip">or just download it <span aria-hidden="true">→</span></button>
-    </div>
-    <div class="bd-v" id="bdVPick" hidden>
-      <p class="label" id="bdPickK">Save my card</p>
-      <h2 class="gl-dlg-h" id="bdPickH">Story or post?</h2>
-      <div class="bd-opts">
-        <button type="button" class="bd-opt" data-f="story"><canvas id="bdPv_story" width="1080" height="1920" aria-hidden="true"></canvas><b>Story</b><span class="label">9:16</span></button>
-        <button type="button" class="bd-opt" data-f="post"><canvas id="bdPv_post" width="1080" height="1350" aria-hidden="true"></canvas><b>Post</b><span class="label">4:5</span></button>
-      </div>
+    <p class="label">Save my card</p>
+    <h2 id="bdDlgH" class="gl-dlg-h">Story or post?</h2>
+    <div class="bd-opts">
+      <button type="button" class="bd-opt" data-f="story"><canvas id="bdPv_story" width="1080" height="1920" aria-hidden="true"></canvas><b>Story</b><span class="label">9:16</span></button>
+      <button type="button" class="bd-opt" data-f="post"><canvas id="bdPv_post" width="1080" height="1350" aria-hidden="true"></canvas><b>Post</b><span class="label">4:5</span></button>
     </div>
   </dialog>
 </section>
