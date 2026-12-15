@@ -1217,12 +1217,32 @@ if(document.getElementById("yt")){
   /* phones: a glimpse, not the whole list. The screen pins while a dozen years from across
      the archive roll past as you scroll, one moment each, then it lets go. */
   const m=document.getElementById("ytm");
-  /* hand-picked IYKYK moments from the 2027 calendar: [month, day, year, opening words] */
-  const PICKS=[[3,25,1843,"Explorer Jacob Dodson"],[2,2,1897,"Inventor Alfred L. Cralle"],[8,1,1966,"Marie Van Brittan Brown"],
-    [3,28,1987,"Don Cornelius"],[9,1,1999,"BlackPlanet"],[10,7,2008,"Season 1 of The Real Housewives"],[6,7,2013,"Kaytranada"],
-    [6,21,2014,"The wildly popular phrase"],[12,21,2020,"The satirical"],[6,21,2025,"Content creator Juhm"],[4,9,2026,"\"The 4 in the 5\""],
-    [6,22,2026,"Earthsignchels"]];
-  const G=PICKS.map(([mo,da,yr,w])=>M27.find(e=>e[0]===mo&&e[1]===da&&e[2]===yr&&e[3].replace(/^\W+/,"").startsWith(w.replace(/^\W+/,""))||e[0]===mo&&e[1]===da&&e[2]===yr&&e[3].includes(w))).filter(Boolean);
+  /* hand-picked moments, oldest to newest: [month, day, year, moment] */
+  const G=[
+    [6,15,1921,"Bessie Coleman earns her pilot's license in France after U.S. flight schools refused to train her."],
+    [2,29,1940,"On a leap day, Hattie McDaniel becomes the first Black Oscar winner."],
+    [1,31,1960,"Alvin Ailey premieres Revelations, now one of the most-seen modern dance works in the world."],
+    [2,20,1962,"John Glenn won't fly until Katherine Johnson checks the computer's math by hand."],
+    [12,2,1969,"Marie Van Brittan Brown is granted the patent for her home security system, the ancestor of today's smart doorbells."],
+    [8,11,1973,"DJ Kool Herc throws a back-to-school party at 1520 Sedgwick Ave. Hip-hop is born."],
+    [10,21,1980,"NASA's Valerie Thomas patents the illusion transmitter, an early form of 3D imaging."],
+    [3,25,1983,"Michael Jackson moonwalks for the first time, at the Motown 25 taping."],
+    [5,17,1988,"Dr. Patricia Bath patents the Laserphaco Probe, the laser cataract tool that has restored sight to millions."],
+    [2,24,1999,"Lauryn Hill wins five Grammys in one night. Miseducation becomes the first hip-hop album to win Album of the Year."],
+    [7,7,2007,"Venus Williams becomes the first woman paid the same as the men's champion at Wimbledon."],
+    [6,2,2014,"Rihanna wears the sheer Swarovski crystal gown to accept the CFDA Fashion Icon Award."],
+    [6,30,2015,"Misty Copeland becomes the first Black female principal dancer at American Ballet Theatre."],
+    [5,18,2017,"Basquiat's skull painting sells for $110.5 million, a record for an American artist at auction."],
+    [9,8,2017,"Fenty Beauty launches with 40 foundation shades and changes what the whole beauty industry offers."],
+    [2,12,2018,"Amy Sherald and Kehinde Wiley unveil the Obamas' portraits, the first Black artists commissioned for official presidential portraits."],
+    [3,26,2018,"Virgil Abloh is named artistic director of menswear at Louis Vuitton."],
+    [4,14,2018,"Beyonc\u00e9 headlines Coachella. Beychella."],
+    [5,19,2019,"Robert F. Smith announces he'll pay off the student debt of Morehouse's entire graduating class."],
+    [7,3,2019,"California signs the CROWN Act, the first state law banning discrimination against natural hair."],
+    [10,5,2019,"Tyler Perry opens his Atlanta studio, the first major film studio owned outright by a Black person."],
+    [5,22,2021,"Simone Biles becomes the first woman to land a Yurchenko double pike in competition."],
+    [8,4,2021,"Forbes confirms Rihanna is a billionaire, mostly from Fenty Beauty."],
+    [11,30,2021,"Josephine Baker becomes the first Black woman inducted into France's Panth\u00e9on."]];
   m.style.setProperty("--n",G.length);
   m.innerHTML='<div class="ytg-pin"><div class="ytg-top"><span class="label" id="ytgCount"></span><span class="label">Keep scrolling</span></div>'+
     '<div class="ytg-yr" aria-hidden="true"><div class="ytg-reel" id="ytgReel"></div></div>'+

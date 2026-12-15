@@ -778,7 +778,7 @@ img,figure,.gal,.ha-wall,.v2-art,canvas{-webkit-user-select:none;user-select:non
   .yt{display:none}
   .yt-head{margin-bottom:18px}
   /* the glimpse: a tall track with a pinned screen inside; years roll as you scroll */
-  .ytm{display:block;position:relative;height:calc(var(--n,12) * 48svh + 100svh);margin:0;padding:0}
+  .ytm{display:block;position:relative;height:calc(var(--n,12) * 36svh + 100svh);margin:0;padding:0}
   .ytg-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto auto auto;gap:18px;padding:24px 0 28px;overflow:hidden}
   .ytg-top{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
   .ytg-top .label{margin:0;font-variant-numeric:tabular-nums}
