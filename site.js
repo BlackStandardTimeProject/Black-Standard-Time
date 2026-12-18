@@ -466,7 +466,7 @@ function showDone(e,saved){
   }else{
     document.getElementById("doneLabel").textContent="One more step";
     document.getElementById("doneH").textContent="Send it our way.";
-    document.getElementById("doneP").textContent="Something went wrong sending your moment. Copy it below and email it to us instead.";
+    document.getElementById("doneP").textContent="Something went wrong sending your moment. Copy it below so you don't lose it, then try again.";
     document.getElementById("copyText").textContent=asText(e);
     fallback.hidden=false;
   }
