@@ -614,7 +614,7 @@ document.getElementById("wlForm").addEventListener("submit",async ev=>{
     if(!r.ok)throw 0;
     msg.textContent="You're on the list. We'll email you when 2027 is ready.";
     ev.target.reset();
-  }catch(_){msg.textContent="That didn't go through. Email hello@donyetaylor.com with the subject 2027 waitlist and we'll add you."}
+  }catch(_){msg.textContent="That didn't go through. Email info@blackstandardtime.com with the subject 2027 waitlist and we'll add you."}
   finally{go.disabled=false;go.textContent="Join"}
 });
 
