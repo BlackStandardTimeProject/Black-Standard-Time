@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="The interviews, speeches and films we studied while making the 2027 Black Standard Time Archive.">
-<meta property="og:title" content="Research · Black Standard Time">
+<meta name="description" content="The ongoing research behind the Black Standard Time Archive: the interviews, speeches and films that set the standard for every edition.">
+<meta property="og:title" content="Ongoing research · Black Standard Time">
 <meta property="og:description" content="The interviews, speeches and films behind the 2027 Archive.">
 <meta name="theme-color" content="#000000">
-<title>Research · Black Standard Time</title>
+<title>Ongoing research · Black Standard Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
 .rs-top{padding-block:64px 40px}
-.rs-top h1{font-size:clamp(44px,8vw,112px)}
+.rs-top h1{font-size:clamp(44px,6.4vw,92px)}
 .rs-top .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
 .rs-top .prose p{margin:0 0 14px;max-width:34em}
 .rs-top .prose .dim{color:var(--grey)}
@@ -35,8 +35,8 @@
 .rs-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .rs-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .rs-play::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
-.rs-play span{position:relative;font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;color:var(--black);background:var(--white);padding:12px 16px}
-.rs-play:hover span{background:var(--grey)}
+.rs-play span{position:relative;width:0;height:0;border-style:solid;border-width:22px 0 22px 38px;border-color:transparent transparent transparent var(--white);filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));transition:transform .2s ease}
+.rs-play:hover span{transform:scale(1.12)}
 .rs-link{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-decoration:none;background:var(--panel)}
 .rs-link b{font:500 20px/1.05 var(--grot);text-transform:uppercase;letter-spacing:-.01em}
 .rs-link span{font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
@@ -69,12 +69,13 @@
 <section class="wrap rs-top" aria-labelledby="rsH">
   <div class="sec-head">
     <div>
-      <p class="label">The research</p>
-      <h1 id="rsH" class="stack"><span>What we</span><span class="in1">watched</span></h1>
+      <p class="label">Behind the archive</p>
+      <h1 id="rsH" class="stack"><span>Ongoing</span><span class="in1">research</span></h1>
     </div>
     <div class="prose">
-      <p>Every interview, speech and film we studied while making the 2027 Archive. The edition began with watching Eartha Kitt, Toni Morrison, Diana Ross and others, and seeing how much greatness lived in their everyday moments.</p>
-      <p class="dim">Press play to watch any of them right here, streamed from its original uploader on YouTube.</p>
+      <p>Every moment in the archive starts here. Before a date makes the calendar, we sit with the people behind it: their interviews, speeches, performances and films, in their own words.</p>
+      <p>This research sets the standard for how the Archive should feel. We look past the headline for the texture of a life: how Eartha Kitt answered a hard question, how Diana Ross spoke about her work, the everyday greatness that often gets left out. What we find shapes which moments we choose, how we write them, and the feeling we want you to have each time you turn the page.</p>
+      <p class="dim">This is a living record of what we study, and it grows with every edition. Press play to watch any of it right here.</p>
     </div>
   </div>
   <div class="rs-nums"><div><b id="rsCount">58</b><span>pieces of research</span></div><div><b>25+</b><span>voices</span></div><div><b>60+</b><span>years of footage</span></div></div>
@@ -197,7 +198,7 @@ const RESEARCH = [
     const cards=grp.items.map(v=>{
       const q=encodeURIComponent(v.t+" "+v.s);
       const media=v.id
-        ? '<button type="button" class="rs-play" data-id="'+esc(v.id)+'" data-title="'+esc(v.t)+'" style="background-image:url(https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg)" aria-label="Play: '+esc(v.t)+'"><span>▶ Play</span></button>'
+        ? '<button type="button" class="rs-play" data-id="'+esc(v.id)+'" data-title="'+esc(v.t)+'" style="background-image:url(https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg)" aria-label="Play: '+esc(v.t)+'"><span aria-hidden="true"></span></button>'
         : '<a class="rs-link" href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener"><b>'+esc(v.s)+'</b><span>Watch on YouTube ↗</span></a>';
       return '<figure class="rs-card"><div class="rs-frame">'+media+'</div><figcaption><h3>'+esc(v.t)+'</h3><p>'+esc(v.s)+'</p></figcaption></figure>';
     }).join("");
