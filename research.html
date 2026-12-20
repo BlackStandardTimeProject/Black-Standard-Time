@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="The interviews, speeches and films we studied while making the 2027 Black Standard Time Archive.">
+<meta property="og:title" content="Research · Black Standard Time">
+<meta property="og:description" content="The interviews, speeches and films behind the 2027 Archive.">
+<meta name="theme-color" content="#000000">
+<title>Research · Black Standard Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.rs-top{padding-block:64px 40px}
+.rs-top h1{font-size:clamp(44px,8vw,112px)}
+.rs-top .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.rs-top .prose p{margin:0 0 14px;max-width:34em}
+.rs-top .prose .dim{color:var(--grey)}
+.rs-nums{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+.rs-nums b{display:block;font:500 clamp(40px,6vw,72px)/1 var(--grot);letter-spacing:-.03em}
+.rs-nums span{font:500 12px/1.2 var(--grot);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.rs-filter{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);margin-bottom:8px}
+.rs-filter button{font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px;background:transparent;color:var(--grey);cursor:pointer}
+.rs-filter button[aria-pressed="true"]{background:var(--white);color:var(--black)}
+.rs-filter button:hover{color:var(--white)}
+.rs-filter button[aria-pressed="true"]:hover{color:var(--black)}
+.rs-group{border-top:1px solid var(--line);padding-block:48px}
+.rs-group[hidden]{display:none}
+.rs-group h2{font-size:clamp(30px,4.4vw,56px);margin-bottom:28px}
+.rs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.rs-card{margin:0;min-width:0}
+.rs-frame{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.rs-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rs-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rs-play::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.rs-play span{position:relative;font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;color:var(--black);background:var(--white);padding:12px 16px}
+.rs-play:hover span{background:var(--grey)}
+.rs-link{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-decoration:none;background:var(--panel)}
+.rs-link b{font:500 20px/1.05 var(--grot);text-transform:uppercase;letter-spacing:-.01em}
+.rs-link span{font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.rs-link:hover span{color:var(--white)}
+.rs-card figcaption{padding-top:12px}
+.rs-card h3{font:500 15px/1.3 var(--grot);text-transform:none;letter-spacing:0;margin:0 0 6px}
+.rs-card p{margin:0;font-size:13px;color:var(--grey)}
+@media (max-width:900px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-top .sec-head{grid-template-columns:1fr}}
+@media (max-width:560px){.rs-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <a class="mark" href="index.html">Black Standard Time</a>
+  <nav class="nav" id="nav" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="archive.html">Archive</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="art.html">Art</a>
+    <a href="editions.html">Editions</a>
+    <a href="birthday.html">Your birthday</a>
+    <a href="submit.html">Submit</a>
+    <a class="cta" href="https://yournuclei.com/cart/49189433639049:1" target="_blank" rel="noopener">Purchase 2027</a>
+  </nav>
+</header>
+
+<main class="page">
+<section class="wrap rs-top" aria-labelledby="rsH">
+  <div class="sec-head">
+    <div>
+      <p class="label">The research</p>
+      <h1 id="rsH" class="stack"><span>What we</span><span class="in1">watched</span></h1>
+    </div>
+    <div class="prose">
+      <p>Every interview, speech and film we studied while making the 2027 Archive. The edition began with watching Eartha Kitt, Toni Morrison, Diana Ross and others, and seeing how much greatness lived in their everyday moments.</p>
+      <p class="dim">Press play to watch any of them right here, streamed from its original uploader on YouTube.</p>
+    </div>
+  </div>
+  <div class="rs-nums"><div><b id="rsCount">58</b><span>pieces of research</span></div><div><b>25+</b><span>voices</span></div><div><b>60+</b><span>years of footage</span></div></div>
+</section>
+
+<section class="wrap" aria-label="Filter the research">
+  <div class="rs-filter" id="rsFilter" role="group" aria-label="Filter by subject"></div>
+</section>
+
+<div class="wrap" id="rsGroups"></div>
+</main>
+
+<section class="pre-band" aria-label="Purchase">
+  <div class="wrap pre-band-in">
+    <p class="pre-band-t">The 2027 Archive</p>
+    <a class="btn primary big" href="https://yournuclei.com/cart/49189433639049:1" target="_blank" rel="noopener">Purchase the 2027 Archive</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>Product by <a href="https://yournuclei.com" target="_blank" rel="noopener">Nuclei</a> · Research powered by Mentally I'm Here Studios</span>
+  <span>Archiving Black history through art, innovation, joy and culture</span>
+</footer>
+
+<script>
+/* Research sources. id = YouTube video id. When id is empty the card links to the
+   video on YouTube; paste its id in to embed it like the rest. */
+const RESEARCH = [
+  {g:"Eartha Kitt", items:[
+    {t:'"To Compromise? For What?!" All by Myself: The Eartha Kitt Story (1982)', s:"take a leaf – film clips", id:"vyN3eBRYcDo"},
+    {t:'"I\'ve Had This Tremendous Desire to Be Loved" | The Dick Cavett Show', s:"The Dick Cavett Show", id:"buqL-1ft-s4"},
+    {t:"Eartha Kitt", s:"Tom D'Antoni", id:"ye1aQ2YNr1w"},
+    {t:"Eartha Kitt accepts an award at the 2008 NVLP Wisdom Awards", s:"visionaryproject", id:"xfbEirPAbR4"},
+    {t:"Eartha Kitt: Solo Debut in Paris", s:"visionaryproject", id:""},
+    {t:"Detroit Black Journal – Eartha Kitt", s:"ukviberog", id:"UvsDpmiQ6Iw"},
+    {t:"Eartha Kitt on Whoopi Goldberg Show 1993, part 2", s:"Aaron Smith", id:""},
+    {t:"An Evening With Eartha Kitt (Chicago 2008)", s:"TheHistoryMakers", id:"yaWFVMeQciE"},
+    {t:"Eartha Kitt – Emotional interview, Part 2", s:"RomanticWeekend", id:"5r0dWxy17C8"},
+    {t:"Speaking Freely: Eartha Kitt", s:"Freedom Forum", id:"8jEAjG6SegY"},
+    {t:"Wogan – Eartha Kitt (1986)", s:"RobsOldVideos", id:""}
+  ]},
+  {g:"Diana Ross", items:[
+    {t:"Diana Ross 1993 candid interview discussing her memoirs", s:"AIKAN74", id:"bfPIhqNX7o4"},
+    {t:"Diana Ross – Barbara Walters Special [11/29/78]", s:"llona", id:"u-Y0icixOAA"},
+    {t:"Diana Ross on the Arsenio Hall Show", s:"Eric Iversen", id:"etSkk3S54P0"}
+  ]},
+  {g:"Maya Angelou", items:[
+    {t:"Phenomenal Women by Dr. Maya Angelou: the story behind the poem", s:"Glide Memorial Church", id:""},
+    {t:"Maya Angelou – One On One (1983)", s:"Reelblack One", id:"ye1mep8h7GA"},
+    {t:"Maya Angelou interview | Mavis on Four | 1987", s:"ThamesTv", id:""},
+    {t:"Maya Angelou & James Baldwin in Conversation | THIRTEEN", s:"THIRTEEN and ALL ARTS TV", id:""}
+  ]},
+  {g:"Toni Morrison & Alice Walker", items:[
+    {t:'Toni Morrison Beautifully Answers an "Illegitimate" Question on Race (Jan. 19, 1998)', s:"Charlie Rose", id:"-Kgq3F8wbYA"},
+    {t:"yeah… no wonder she won the Nobel Prize", s:"novellium", id:"anX6uqDX2DQ"},
+    {t:"Alice Walker interview (1993)", s:"Manufacturing Intellect", id:"A8MFykXpBFk"}
+  ]},
+  {g:"Angela Davis", items:[
+    {t:"Scholar and Activist Angela Davis Talks Social Change | Transformations Ep. 6", s:"Shangri La", id:"5TCBPr8Lr6w"},
+    {t:'Angela Davis Criticizes "Mainstream Feminism" / Bourgeois Feminism', s:"AfroMarxist", id:"hQyidI2NZZw"},
+    {t:"Radical Self Care: Angela Davis", s:"AFROPUNK", id:"Q1cHoL4vaBs"},
+    {t:"Angela Davis on Socialism and People of Color (1972 Interview)", s:"AfroMarxist", id:""},
+    {t:"Angela Davis – Why I Am a Communist (1972 Interview)", s:"AfroMarxist", id:""}
+  ]},
+  {g:"Erykah Badu", items:[
+    {t:"Erykah Badu – Interview (1997)", s:"Time Traveler", id:"YEVktyq2eRI"},
+    {t:"Erykah Badu – The Interview from 1999", s:"The Urban Streaming Network", id:"yQxofFjgB74"},
+    {t:"Erykah Badu – Heart & Soul Interview (2001)", s:"HHMixtapes", id:""},
+    {t:"3:AM: A Conversation With Erykah Badu", s:"Rapsody", id:"_U_mFYKio_0"}
+  ]},
+  {g:"Lauryn Hill", items:[
+    {t:"Lauryn Hill – BET Rap City 1998 Interview", s:"Andyman187", id:"I07Y-M1E4ug"},
+    {t:"Lauryn Hill interview (2000)", s:"Manufacturing Intellect", id:"POBogwWhKN8"},
+    {t:"Lauryn Hill Rare Interview – Wyclef Rumours & How Success Impacts Relationships", s:"Much Rewind and MUCH", id:""},
+    {t:"Lauryn Hill Speech", s:"MansaBC", id:"zJesyqD9Dx8"}
+  ]},
+  {g:"Aaliyah", items:[
+    {t:"Aaliyah Interview on One in a Million album (1996)", s:"Back N' Fourth", id:""},
+    {t:"Aaliyah – M6 Channel Interview 2000 – Uncut", s:"AaliyahPL", id:"DUFZt14GAyw"},
+    {t:"Rare Aaliyah interview, pt. 1", s:"mssouthstarable", id:"ct1jJL9Xu5U"},
+    {t:"Aaliyah CBS Interview", s:"CrystalVisions22", id:"XynzyQPiLnE"}
+  ]},
+  {g:"Music icons", items:[
+    {t:"'Extra's' Last Interview with Whitney Houston: 'I've Matured in So Many Ways'", s:"extratv", id:"p8XoOVvej8g"},
+    {t:"Aretha Franklin – Close Up (1968)", s:"Reelblack One", id:"toUteDkwcb0"},
+    {t:"James Brown – Dropping Knowledge (1983)", s:"Reelblack One", id:"yJCMpeniuss"},
+    {t:'Sananda Maitreya aka Terence Trent D\'Arby, Arsenio Hall Show part 2 "interview"', s:"ilovesananda", id:"0tojcW2kLWc"},
+    {t:"Solange Receives the 2017 Rock Star Award Presented by Beverly Bond | Black Girls Rock!", s:"BLACK GIRLS ROCK!", id:""},
+    {t:"70th Parsons Benefit: Solange Knowles", s:"The New School", id:""},
+    {t:'Smino Discusses "Maybe in Nirvana," Challenges of Independent Artistry & Transforming St. Louis', s:"Nyla Symone", id:"fgEJhglIhcs"},
+    {t:"Ashanti – Only U (Official Music Video)", s:"ashanti", id:"3rSyoU8JR2k"},
+    {t:"Rihanna – Hard ft. Jeezy", s:"Rihanna", id:"Xcwd_Nz6Zog"}
+  ]},
+  {g:"Women on the record", items:[
+    {t:"Vanessa Williams at age 29 interviewed by Oprah Winfrey", s:"Jeff Zest", id:""},
+    {t:"Phylicia Rashad Interview with Bill Boggs, 1987", s:"BillBoggsTV", id:"EzRIrGXnfng"},
+    {t:'Michelle Obama on the Stereotype of the "Angry Black Woman" | Oprah', s:"OWN", id:"vBZRbQMEYUo"},
+    {t:"Taraji P. Henson on Why Black Women Aren't Articulating Their Pain | IMO", s:"Michelle Obama", id:"mlMGr5W8wyY"},
+    {t:"The Invisible Architects of Global Culture | Kimberly Latrice Jones", s:"Vault Empowers", id:""},
+    {t:'"Took Them Five Generations To Be Where They Are" | Kimberly Latrice Jones', s:"Vault Empowers", id:"bHCqLrCKdoE"}
+  ]},
+  {g:"Malcolm X", items:[
+    {t:"Malcolm X | City Desk (1963)", s:"Reelblack One", id:""},
+    {t:"Malcolm X's Fiery Speech Addressing Police Brutality", s:"Smithsonian Channel", id:"6_uYWDyYNUg"}
+  ]},
+  {g:"Style & business", items:[
+    {t:"Law Roach: What It Really Takes to Make Millions a Year as a Stylist | Aspire with Emma Grede", s:"Emma Grede and Law Roach", id:"SfadNbGg3-8"}
+  ]}
+];
+
+(function(){
+  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const groupsEl=document.getElementById("rsGroups"),filterEl=document.getElementById("rsFilter");
+  let total=0;
+  const chips=['<button type="button" data-g="all" aria-pressed="true">All</button>'];
+  RESEARCH.forEach(grp=>{
+    total+=grp.items.length;
+    chips.push('<button type="button" data-g="'+slug(grp.g)+'" aria-pressed="false">'+esc(grp.g)+'</button>');
+    const cards=grp.items.map(v=>{
+      const q=encodeURIComponent(v.t+" "+v.s);
+      const media=v.id
+        ? '<button type="button" class="rs-play" data-id="'+esc(v.id)+'" data-title="'+esc(v.t)+'" style="background-image:url(https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg)" aria-label="Play: '+esc(v.t)+'"><span>▶ Play</span></button>'
+        : '<a class="rs-link" href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener"><b>'+esc(v.s)+'</b><span>Watch on YouTube ↗</span></a>';
+      return '<figure class="rs-card"><div class="rs-frame">'+media+'</div><figcaption><h3>'+esc(v.t)+'</h3><p>'+esc(v.s)+'</p></figcaption></figure>';
+    }).join("");
+    groupsEl.insertAdjacentHTML("beforeend",'<section class="rs-group" data-g="'+slug(grp.g)+'" aria-label="'+esc(grp.g)+'"><h2>'+esc(grp.g)+'</h2><div class="rs-grid">'+cards+'</div></section>');
+  });
+  filterEl.innerHTML=chips.join("");
+  document.getElementById("rsCount").textContent=total;
+
+  filterEl.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    const g=b.dataset.g;
+    filterEl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    groupsEl.querySelectorAll(".rs-group").forEach(s=>{s.hidden=!(g==="all"||s.dataset.g===g)});
+  });
+
+  /* Load the YouTube player only when someone presses play, so the page stays fast. */
+  groupsEl.addEventListener("click",e=>{
+    const b=e.target.closest(".rs-play");if(!b)return;
+    const f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(b.dataset.id)+"?autoplay=1&rel=0";
+    f.title=b.dataset.title;
+    f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen=true;f.loading="lazy";
+    b.replaceWith(f);
+  });
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
