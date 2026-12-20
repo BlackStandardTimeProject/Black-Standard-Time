@@ -13,39 +13,28 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-.rs-top{padding-block:64px 40px}
+.rs-top{padding-block:48px 28px}
 .rs-top h1{font-size:clamp(44px,6.4vw,92px)}
-.rs-top .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
-.rs-top .prose p{margin:0 0 14px;max-width:34em}
-.rs-top .prose .dim{color:var(--grey)}
-.rs-nums{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
-.rs-nums b{display:block;font:500 clamp(40px,6vw,72px)/1 var(--grot);letter-spacing:-.03em}
-.rs-nums span{font:500 12px/1.2 var(--grot);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
-.rs-filter{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);margin-bottom:8px}
-.rs-filter button{font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px;background:transparent;color:var(--grey);cursor:pointer}
-.rs-filter button[aria-pressed="true"]{background:var(--white);color:var(--black)}
-.rs-filter button:hover{color:var(--white)}
-.rs-filter button[aria-pressed="true"]:hover{color:var(--black)}
-.rs-group{border-top:1px solid var(--line);padding-block:48px}
-.rs-group[hidden]{display:none}
-.rs-group h2{font-size:clamp(30px,4.4vw,56px);margin-bottom:28px}
-.rs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.rs-top .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.rs-top .prose p{margin:0;max-width:30em}
+.rs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px;padding:8px 0 64px;margin:0;list-style:none}
 .rs-card{margin:0;min-width:0}
-.rs-frame{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);overflow:hidden}
-.rs-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.rs-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.rs-play::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
-.rs-play span{position:relative;width:0;height:0;border-style:solid;border-width:22px 0 22px 38px;border-color:transparent transparent transparent var(--white);filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));transition:transform .2s ease}
-.rs-play:hover span{transform:scale(1.12)}
-.rs-link{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;text-decoration:none;background:var(--panel)}
-.rs-link b{font:500 20px/1.05 var(--grot);text-transform:uppercase;letter-spacing:-.01em}
-.rs-link span{font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
-.rs-link:hover span{color:var(--white)}
-.rs-card figcaption{padding-top:12px}
-.rs-card h3{font:500 15px/1.3 var(--grot);text-transform:none;letter-spacing:0;margin:0 0 6px}
-.rs-card p{margin:0;font-size:13px;color:var(--grey)}
-@media (max-width:900px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-top .sec-head{grid-template-columns:1fr}}
-@media (max-width:560px){.rs-grid{grid-template-columns:1fr}}
+.rs-play{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.rs-thumb{position:relative;display:block;aspect-ratio:16/9;background:#111 center/cover no-repeat;border:1px solid var(--line);overflow:hidden}
+.rs-thumb::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--white);transform:translate(-40%,-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));transition:transform .2s}
+.rs-play:hover .rs-thumb::after{transform:translate(-40%,-50%) scale(1.15)}
+.rs-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 13px/1.25 var(--grot);margin-top:8px}
+.rs-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.rs-modal[hidden]{display:none}
+.rs-modal .box{width:min(1000px,100%)}
+.rs-modal .vid{position:relative;aspect-ratio:16/9;background:#000}
+.rs-modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rs-modal .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px;font:500 14px/1.3 var(--grot)}
+.rs-modal .row span{color:var(--grey);display:block;font-size:12px;margin-top:4px}
+.rs-modal .x{background:none;border:1px solid var(--line);color:var(--white);font:500 12px/1 var(--grot);letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;cursor:pointer;flex:none}
+@media (max-width:1100px){.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){.rs-top .sec-head{grid-template-columns:1fr;gap:16px}.rs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.rs-top{padding-block:32px 20px}.rs-top .prose p{font-size:16px}.rs-grid{gap:14px 8px}.rs-t{font-size:11px;margin-top:6px}.rs-thumb::after{border-width:8px 0 8px 13px}}
 </style>
 </head>
 <body>
@@ -69,23 +58,25 @@
 <section class="wrap rs-top" aria-labelledby="rsH">
   <div class="sec-head">
     <div>
-      <p class="label">Behind the archive</p>
+      <p class="label">Behind the archive · <span id="rsCount">56</span> videos</p>
       <h1 id="rsH" class="stack"><span>Ongoing</span><span class="in1">research</span></h1>
     </div>
     <div class="prose">
-      <p>Every moment in the archive starts here. Before a date makes the calendar, we sit with the people behind it: their interviews, speeches, performances and films, in their own words.</p>
-      <p>This research sets the standard for how the Archive should feel. We look past the headline for the texture of a life: how Eartha Kitt answered a hard question, how Diana Ross spoke about her work, the everyday greatness that often gets left out. What we find shapes which moments we choose, how we write them, and the feeling we want you to have each time you turn the page.</p>
-      <p class="dim">This is a living record of what we study, and it grows with every edition. Press play to watch any of it right here.</p>
+      <p>The interviews, speeches and films we watched while making the 2027 Archive. This is where its feeling comes from. Tap any one to watch.</p>
     </div>
   </div>
-  <div class="rs-nums"><div><b id="rsCount">58</b><span>pieces of research</span></div><div><b>25+</b><span>voices</span></div><div><b>60+</b><span>years of footage</span></div></div>
 </section>
 
-<section class="wrap" aria-label="Filter the research">
-  <div class="rs-filter" id="rsFilter" role="group" aria-label="Filter by subject"></div>
+<section class="wrap" aria-label="Research videos">
+  <ul class="rs-grid" id="rsGrid"></ul>
 </section>
 
-<div class="wrap" id="rsGroups"></div>
+<div class="rs-modal" id="rsModal" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="box">
+    <div class="vid" id="rsVid"></div>
+    <div class="row"><div><b id="rsMt"></b><span id="rsMs"></span></div><button type="button" class="x" id="rsClose">Close</button></div>
+  </div>
+</div>
 </main>
 
 <section class="pre-band" aria-label="Purchase">
@@ -101,8 +92,7 @@
 </footer>
 
 <script>
-/* Research sources. id = YouTube video id. When id is empty the card links to the
-   video on YouTube; paste its id in to embed it like the rest. */
+/* Research videos, shown in this order as one grid. g = a note for us only (not shown). id = YouTube video id. */
 const RESEARCH = [
   {g:"Eartha Kitt", items:[
     {t:'"To Compromise? For What?!" All by Myself: The Eartha Kitt Story (1982)', s:"take a leaf – film clips", id:"vyN3eBRYcDo"},
@@ -188,42 +178,27 @@ const RESEARCH = [
 
 (function(){
   const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  const groupsEl=document.getElementById("rsGroups"),filterEl=document.getElementById("rsFilter");
-  let total=0;
-  const chips=['<button type="button" data-g="all" aria-pressed="true">All</button>'];
-  RESEARCH.forEach(grp=>{
-    total+=grp.items.length;
-    chips.push('<button type="button" data-g="'+slug(grp.g)+'" aria-pressed="false">'+esc(grp.g)+'</button>');
-    const cards=grp.items.map(v=>{
-      const q=encodeURIComponent(v.t+" "+v.s);
-      const media=v.id
-        ? '<button type="button" class="rs-play" data-id="'+esc(v.id)+'" data-title="'+esc(v.t)+'" style="background-image:url(https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg)" aria-label="Play: '+esc(v.t)+'"><span aria-hidden="true"></span></button>'
-        : '<a class="rs-link" href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener"><b>'+esc(v.s)+'</b><span>Watch on YouTube ↗</span></a>';
-      return '<figure class="rs-card"><div class="rs-frame">'+media+'</div><figcaption><h3>'+esc(v.t)+'</h3><p>'+esc(v.s)+'</p></figcaption></figure>';
-    }).join("");
-    groupsEl.insertAdjacentHTML("beforeend",'<section class="rs-group" data-g="'+slug(grp.g)+'" aria-label="'+esc(grp.g)+'"><h2>'+esc(grp.g)+'</h2><div class="rs-grid">'+cards+'</div></section>');
-  });
-  filterEl.innerHTML=chips.join("");
-  document.getElementById("rsCount").textContent=total;
+  const all=RESEARCH.flatMap(g=>g.items).filter(v=>v.id);
+  const grid=document.getElementById("rsGrid");
+  grid.innerHTML=all.map((v,i)=>'<li class="rs-card"><button type="button" class="rs-play" data-i="'+i+'" aria-label="Play: '+esc(v.t)+'"><span class="rs-thumb" style="background-image:url(https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg)"></span><span class="rs-t">'+esc(v.t)+'</span></button></li>').join("");
+  document.getElementById("rsCount").textContent=all.length;
 
-  filterEl.addEventListener("click",e=>{
-    const b=e.target.closest("button");if(!b)return;
-    const g=b.dataset.g;
-    filterEl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-    groupsEl.querySelectorAll(".rs-group").forEach(s=>{s.hidden=!(g==="all"||s.dataset.g===g)});
-  });
-
-  /* Load the YouTube player only when someone presses play, so the page stays fast. */
-  groupsEl.addEventListener("click",e=>{
+  /* Tap a video to watch it in a player over the page. The YouTube player only loads on tap, so the page stays fast. */
+  const modal=document.getElementById("rsModal"),vid=document.getElementById("rsVid");
+  let last=null;
+  const close=()=>{modal.hidden=true;vid.innerHTML="";document.body.style.overflow="";if(last)last.focus()};
+  grid.addEventListener("click",e=>{
     const b=e.target.closest(".rs-play");if(!b)return;
-    const f=document.createElement("iframe");
-    f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(b.dataset.id)+"?autoplay=1&rel=0";
-    f.title=b.dataset.title;
-    f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    f.allowFullscreen=true;f.loading="lazy";
-    b.replaceWith(f);
+    const v=all[+b.dataset.i];last=b;
+    vid.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?autoplay=1&rel=0&playsinline=1" title="'+esc(v.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    document.getElementById("rsMt").textContent=v.t;
+    document.getElementById("rsMs").textContent=v.s;
+    modal.hidden=false;document.body.style.overflow="hidden";
+    document.getElementById("rsClose").focus();
   });
+  document.getElementById("rsClose").addEventListener("click",close);
+  modal.addEventListener("click",e=>{if(e.target===modal)close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close()});
 })();
 </script>
 <script src="site.js"></script>
